@@ -1,0 +1,29 @@
+:root {
+  /* 8pt grid with a 4pt half-step. Every size (type, gap, padding, grid track, radius, element) is a multiple of 4. Stroke widths (1, 1.5, 2px) are exempt. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+  --space-10: 160px;
+
+  /* --pad-x, --gutter, --section-y, --stack-y step at the five breakpoints: see breakpoints.css */
+  --measure: 34ch;
+
+  /* Media: case-study images are 3:2 landscape or 4:5 portrait; homepage work covers are 16:9 */
+  --ratio-landscape: 3 / 2; /* @kind other */
+  --ratio-portrait: 4 / 5; /* @kind other */
+  --ratio-cover: 16 / 9; /* @kind other */
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  --shadow-rest: 0 12px 24px -16px color-mix(in srgb, var(--paper-900) 16%, transparent);
+  --shadow-lift: 0 24px 40px -24px color-mix(in srgb, var(--paper-900) 28%, transparent); /* hover; PlayTile offsets x/y with the cursor */
+  --shadow-float: 0 12px 24px -12px color-mix(in srgb, var(--paper-900) 35%, transparent);
+}

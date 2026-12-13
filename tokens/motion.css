@@ -1,0 +1,12 @@
+:root {
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1); /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --dur-1: 150ms; /* @kind other */  /* color, underline */
+  --dur-2: 300ms; /* @kind other */  /* scale, nudge */
+  --dur-3: 600ms; /* @kind other */  /* reveal */
+  --dur-bg: 900ms; /* background shifts */
+  --hover-scale-media: 1.03; /* @kind other */
+  --hover-scale-tile: 1.04; /* @kind other */
+  --hover-nudge: 4px;
+  --blur-nav: 12px; /* @kind other */ /* backdrop blur under the sticky header */
+}

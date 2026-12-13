@@ -1,0 +1,37 @@
+:root {
+  --font-name: 'Fraunces', Georgia, serif; /* the hero and footer name only */
+  --name-wght: 600; /* @kind font */ /* hero name weight; thins toward --name-wght-thin under the cursor */
+  --name-wght-thin: 250; /* @kind font */
+  --name-axes: 'opsz' 144, 'SOFT' 45, 'WONK' 0; /* @kind font */ /* other variable axes for the name face */
+  --name-style: italic; /* @kind font */
+  --name-kern-zr: 0.04em; /* @kind font */ /* Fraunces Italic sets z too close to r */
+  --font-head: 'General Sans', system-ui, sans-serif;
+  --font-body: 'General Sans', system-ui, sans-serif;
+  --font-mono: 'General Sans', system-ui, sans-serif; /* label face. Swap here to change every label */
+  --font-mono-style: normal; /* @kind font */ /* no italics outside Fraunces */
+  --font-mono-case: none; /* @kind font */ /* labels are sentence case; set to uppercase to restore caps */
+
+  /* Sizes step at the five breakpoints (breakpoints.css). Only the name stays fluid so it always spans the hero. */
+  --fs-name: clamp(56px, 14vw, 320px); /* @kind font */ /* 56 / 108 / 144 / 200 / 268 at 390 / 768 / 1024 / 1440 / 1920 */
+  --fs-small: 16px; /* @kind font */
+  --fs-caption: 14px; /* @kind font */ /* image titles and captions under media */
+  --fs-label: 12px; /* @kind font */
+
+  --lh-display: 0.92; /* @kind font */
+  --lh-head: 1.05; /* @kind font */
+  --lh-lead: 1.25; /* @kind font */
+  --lh-body: 1.55; /* @kind font */
+  --lh-paragraph: 1.4; /* @kind font */ /* every paragraph */
+
+  --tr-display: -0.035em; /* @kind font */
+  --tr-head: -0.025em; /* @kind font */
+  --tr-label: 0em; /* @kind font */
+
+  --fw-regular: 450; /* @kind font */ /* General Sans draws light: 400 too thin, 500 too heavy */
+  --fw-body: var(--fw-regular); /* @kind font */
+  --fw-title: 550; /* @kind font */ /* project, section and chapter titles */
+  --fw-hover: 650; /* @kind font */ /* links, nav and titles on hover; current nav item */
+  --fw-strong: 600; /* @kind font */
+  --fw-head: 600; /* @kind font */
+  --fw-name: var(--name-wght); /* @kind font */
+}

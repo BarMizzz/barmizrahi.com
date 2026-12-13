@@ -1,0 +1,66 @@
+:root {
+  /* Neutral ramp: one hue family (Paper's warm hue); 50 = page, 900 = ink */
+  --paper-50: #FAF8F8;
+  --paper-100: #F2EEEE;
+  --paper-200: #E8E3E3;
+  --paper-300: #D6CFCC;
+  --paper-400: #B5ADA9;
+  --paper-500: #8B827D;
+  --paper-600: #716964;
+  --paper-700: #5D5550;
+  --paper-800: #3A3430;
+  --paper-900: #1D1A17;
+
+  /* Legacy names, kept as aliases into the ramp */
+  --paper: var(--paper-50);
+  --paper-2: var(--paper-100);
+  --paper-3: var(--paper-200);
+  --ink: var(--paper-900);
+  --ink-2: var(--paper-700);
+  --ink-3: var(--paper-500);
+  --line: color-mix(in srgb, var(--paper-900) 14%, transparent);
+  --line-strong: var(--paper-900);
+
+  /* Cherry ramp from #FE7DD7 (400) at max sRGB chroma; darker steps warm slightly (hue 345–356) so they stay pink, not purple */
+  --cherry-50: #FFF0F9;
+  --cherry-75: #FFE8F6;
+  --cherry-100: #FFE1F3;
+  --cherry-200: #FEC8EB;
+  --cherry-300: #FEA1DF;
+  --cherry-400: #FE7DD7;
+  --cherry-500: #FF2CBD;
+  --cherry-600: #D40091;
+  --cherry-700: #B10071;
+  --cherry-800: #8D0053;
+  --cherry-900: #670039;
+
+  /* Legacy cherry names, kept as aliases into the ramp */
+  --cherry: var(--cherry-400);
+  --cherry-ink: var(--cherry-600);
+  --cherry-tint: var(--cherry-100);
+  --cherry-wash: var(--cherry-50);
+
+  /* Semantic aliases */
+  --surface-page: var(--paper-50);
+  --surface-sunken: var(--paper-100);
+  --surface-placeholder: var(--paper-200);
+  --surface-inverse: var(--paper-900);
+  --text-body: var(--paper-900);
+  --text-muted: var(--paper-700); /* secondary meta: disciplines / year lines, tags, chips */
+  /* Reading hierarchy: values darkest, paragraphs one step lighter, labels lightest */
+  --text-value: var(--paper-900); /* answers to labels: Year 2025, Role, Team */
+  --text-paragraph: var(--paper-800); /* every paragraph: overview, chapters, intros, About, Playground, goal descriptions */
+  --text-label: var(--paper-600); /* field and section labels: Year, Disciplines, Previous project */
+  --text-subtle: var(--paper-500);
+  --text-inverse: var(--paper-50);
+  --text-inverse-muted: var(--paper-200);
+  --line-inverse: color-mix(in srgb, var(--paper-800) 28%, var(--paper-900)); /* media border on dark: same 1.09:1 against --paper-900 as --paper-100 against --paper-50 */
+  --text-accent: var(--cherry-600);
+  --accent: var(--cherry-400);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --focus-ring: var(--cherry-400);
+  --focus-width: 2px; /* @kind other */
+  --focus-offset: 2px; /* @kind other */
+
+}

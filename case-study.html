@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.__resources={
+"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"/vendor/react.production.min.js",
+"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"/vendor/react-dom.production.min.js"
+};</script>
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>{{ docTitle }}</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/ds-bundle.js"></script>
+<script src="/safari-video.js"></script>
+<style>
+html{scroll-behavior:smooth}
+a:hover{color:inherit}
+[data-tl]:hover [data-arrow],[data-tl]:focus-visible [data-arrow]{transform:translateX(var(--hover-nudge))}
+[data-tl="ext"]:hover [data-arrow],[data-tl="ext"]:focus-visible [data-arrow]{transform:translate(var(--hover-nudge),calc(var(--hover-nudge) * -1))}
+[data-tl="prev"]:hover [data-arrow],[data-tl="prev"]:focus-visible [data-arrow]{transform:translateX(calc(var(--hover-nudge) * -1))}
+</style>
+<link rel="stylesheet" href="/vendor/iconoir-subset.css">
+</helmet>
+<div style="--pad-x: var(--page-x); --fg: {{ fg }}; --muted-c: {{ muted }}; --line-c: {{ line }}; min-height: 100vh; overflow-x: clip; font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg); background-color: {{ pageBg }}; transition: background-color var(--dur-bg) var(--ease-out), color var(--dur-bg) var(--ease-out)">
+
+  <sc-if value="{{ showFrames }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--paper-200)">
+      <div role="toolbar" aria-label="Preview size" style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; background: var(--paper-50); border-bottom: 1px solid color-mix(in srgb, var(--paper-900) 10%, transparent)">
+        <div style="display: flex; flex-wrap: wrap; gap: 2px">
+          <sc-for list="{{ widthBtns }}" as="b" hint-placeholder-count="6">
+            <button type="button" onClick="{{ b.go }}" aria-pressed="{{ b.on }}" style="appearance: none; margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); background: {{ b.bg }}; color: {{ b.fg }}" style-hover="color: var(--paper-900)">{{ b.name }}<span style="opacity: 0.55">{{ b.num }}</span></button>
+          </sc-for>
+        </div>
+        <span aria-hidden="true" style="width: 1px; height: 16px; margin: 0 6px; background: color-mix(in srgb, var(--paper-900) 10%, transparent)"></span>
+        <div style="display: flex; flex-wrap: wrap; gap: 2px">
+          <sc-for list="{{ zoomBtns }}" as="b" hint-placeholder-count="5">
+            <button type="button" onClick="{{ b.go }}" aria-pressed="{{ b.on }}" style="appearance: none; margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); background: {{ b.bg }}; color: {{ b.fg }}" style-hover="color: var(--paper-900)">{{ b.name }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1; min-height: 0; overflow: auto; padding: 24px">
+      <div style="display: flex; gap: 32px; align-items: flex-start; width: max-content; margin: 0 auto">
+        <sc-for list="{{ frames }}" as="f" hint-placeholder-count="1">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: var(--font-mono); font-style: var(--font-mono-style); font-size: 12px; color: var(--text-muted)">{{ f.label }}</span>
+            <div style="width: {{ f.bw }}px; height: {{ f.bh }}px; overflow: hidden; border-radius: var(--radius-sm); background: var(--paper-50); box-shadow: var(--shadow-rest)">
+              <iframe src="{{ f.src }}" title="{{ f.label }}" style="width: {{ f.w }}px; height: {{ f.h }}px; border: 0; transform: scale({{ f.s }}); transform-origin: 0 0"></iframe>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.SiteHeader" current="Work" links="{{ headerLinks }}" home-href="/" hint-size="100%,72px"></x-import>
+
+  <div style="display: grid; grid-template-columns: {{ layoutCols }}; gap: {{ layoutGap }}; padding: {{ topPad }} var(--pad-x) 32px">
+
+
+    <aside style="position: {{ asidePos }}; top: calc(var(--header-h) + 32px); align-self: start; height: {{ asideMax }}; display: flex; flex-direction: column; min-width: 0">
+      <div style="display: flex; flex-direction: column; gap: var(--space-3); padding: {{ asideTitlePad }}"><h1 style="margin: 0; font-family: var(--font-head); font-weight: var(--fw-hover); font-size: calc(var(--fs-title-lg) + 8px); line-height: 1.2; letter-spacing: -0.01em">{{ p.title }}</h1></div>
+
+    </aside>
+
+
+
+    <main style="display: flex; flex-direction: column; gap: var(--cs-part-gap); min-width: 0">
+      <section id="overview" data-chapter="overview" data-part="intro" style="display: flex; flex-direction: column; gap: var(--space-3); scroll-margin-top: calc(var(--header-h) + 16px)">
+        <div role="button" tabIndex="0" aria-label="{{ heroAria }}" data-zoom-id="0" onClick="{{ heroClick }}" onKeyDown="{{ heroKey }}" style="position: relative; overflow: hidden; border-radius: var(--radius-sm); isolation: isolate; clip-path: inset(0 round var(--radius-sm)); aspect-ratio: {{ heroRatio }}; background: var(--surface-placeholder); cursor: {{ heroCursor }}">
+          <div aria-hidden="true" style="position: absolute; inset: 0; background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--paper-900) 8%, transparent) 0 1.5px, transparent 1.5px 20px)"></div>
+          <div style="position: absolute; inset: 0; z-index: 1; background-image: {{ heroImgCss }}; background-size: cover; background-position: center; transition: transform var(--dur-3) var(--ease-out)" style-hover="transform: scale(var(--hover-scale-media))"></div>
+          <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--paper-100); pointer-events: none"></div>
+          <sc-if value="{{ noHeroImg }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 16px; bottom: 16px; font-family: var(--font-mono); font-style: var(--font-mono-style); font-size: 12px; line-height: 1.4; color: var(--text-muted); background: var(--paper-50); padding: 4px 8px; border-radius: var(--radius-xs)">{{ p.title }}: hero image</span></sc-if>
+          <sc-if value="{{ heroLocal }}" hint-placeholder-val="{{ false }}"><video ref="{{ heroLocalRef }}" src="{{ heroLocalSrc }}" preload="metadata" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; display: block"></video></sc-if>
+          <sc-if value="{{ heroVideoIdle }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; padding: 0; border-radius: 50%; background: color-mix(in srgb, var(--paper-900) 72%, transparent); backdrop-filter: blur(var(--blur-nav)); -webkit-backdrop-filter: blur(var(--blur-nav)); color: var(--paper-50); line-height: 1; pointer-events: none"><i class="iconoir-play-solid" style="font-size: 24px"></i></span></sc-if>
+          <sc-if value="{{ heroVideoOn }}" hint-placeholder-val="{{ false }}"><iframe ref="{{ heroVidRef }}" src="{{ heroVideoSrc }}" title="{{ p.title }} video" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" style="position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; border-radius: inherit; background: var(--paper-900)"></iframe></sc-if>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(var(--cols-2), minmax(0, 1fr)); gap: var(--cs-block-gap) var(--gutter); align-items: stretch; padding-top: {{ ovPadTop }}">
+          <div style="min-width: 0; display: flex; flex-direction: column; gap: var(--space-4)">
+            <h2 style="margin: 0; font-family: var(--font-head); font-weight: var(--fw-title); font-size: var(--fs-title); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; max-width: 22ch">{{ p.headline }}</h2>
+            <sc-for list="{{ p.overviewParas }}" as="op" hint-placeholder-count="1"><p style="margin: 0; font-size: 16px; line-height: var(--lh-paragraph); color: var(--text-paragraph); text-wrap: pretty; max-width: 52ch"><sc-for list="{{ op.seg }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}"><span lang="{{ s.lang }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.href }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener" lang="{{ s.lang }}" style="color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: font-weight var(--dur-2) var(--ease-out)" style-hover="font-weight: var(--fw-hover); color: inherit">{{ s.t }}</a></sc-if></sc-for></p></sc-for>
+            <sc-if value="{{ hasStat }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; max-width: 52ch; box-sizing: border-box; padding: var(--goal-pad); background: var(--surface-sunken); border-radius: var(--radius-sm)"><span style="font-family: var(--font-head); font-weight: var(--fw-title); font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; color: var(--paper-900)">{{ statFigure }}</span><span style="font-size: 16px; line-height: var(--lh-paragraph); color: var(--text-paragraph); text-wrap: pretty">{{ statText }}</span></div></sc-if>
+          </div>
+          <dl style="position: relative; min-width: 0; margin: 0; align-self: start; display: flex; flex-direction: column; gap: var(--space-3); padding-left: {{ metaPadL }}; padding-top: {{ metaPadT }}; border-left: {{ metaBorderL }}">
+            <sc-if value="{{ metaLine }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 128px; top: 4px; bottom: 0; width: 1px; background: var(--line-c)"></div></sc-if>
+            <sc-for list="{{ p.meta }}" as="m" hint-placeholder-count="5">
+              <div style="display: {{ metaRowDisp }}; flex-direction: column; grid-template-columns: 112px minmax(0, 1fr); gap: {{ metaRowGap }}; align-items: {{ metaRowAlign }}">
+                <dt style="font-family: var(--font-mono); font-style: var(--font-mono-style); font-size: var(--fs-meta-label); letter-spacing: var(--tr-label); text-transform: var(--font-mono-case); color: var(--text-label)">{{ m.l }}</dt>
+                <dd style="margin: 0; font-size: var(--fs-small); line-height: 1.4; color: var(--text-value); max-width: 40ch; text-wrap: pretty">{{ m.v }}</dd>
+              </div>
+            </sc-for>
+          </dl>
+        </div>
+      </section>
+
+      <sc-if value="{{ hasChallenge }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: var(--cs-chapter-gap)">
+        <section id="challenge" data-chapter="challenge" aria-label="The challenge" style="display: grid; grid-template-columns: repeat(var(--cols-2), minmax(0, 1fr)); gap: var(--space-3) var(--gutter); align-items: start; padding-top: var(--chapter-rule-pad); border-top: var(--chapter-rule) solid var(--line-c); scroll-margin-top: calc(var(--header-h) + 24px)">
+          <h2 style="margin: 0; font-family: var(--font-head); font-weight: var(--fw-title); font-size: var(--fs-title); line-height: 1.2; letter-spacing: -0.01em">The challenge</h2>
+          <div style="min-width: 0; max-width: 46ch; display: flex; flex-direction: column; gap: var(--space-4)">
+            <p style="margin: 0; font-size: 16px; line-height: var(--lh-paragraph); text-wrap: pretty; color: var(--text-paragraph)"><sc-for list="{{ p.challengeSeg }}" as="s" hint-placeholder-count="1"><span lang="{{ s.lang }}">{{ s.t }}</span></sc-for></p>
+            <div role="list" aria-label="Design goals" style="display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{ p.goals }}" as="g" hint-placeholder-count="3">
+                <div role="listitem" style="display: flex; flex-direction: column; gap: 4px; box-sizing: border-box; padding: var(--goal-pad); background: var(--surface-sunken); color: var(--text-body); border-radius: var(--radius-sm)">
+                  <h3 style="margin: 0; font-family: var(--font-head); font-weight: var(--fw-title); font-size: var(--fs-small); line-height: 1.4; letter-spacing: -0.005em; text-wrap: balance">{{ g.title }}</h3>
+                  <p style="margin: 0; font-size: var(--fs-caption); line-height: var(--lh-paragraph); color: var(--text-paragraph); text-wrap: pretty">{{ g.body }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+      </div></sc-if>
+
+      <sc-for list="{{ parts }}" as="pt" hint-placeholder-count="2">
+        <section data-part="{{ pt.id }}" aria-label="{{ pt.aria }}" style="display: flex; flex-direction: column; gap: var(--cs-section-gap)">
+          <sc-for list="{{ pt.blocks }}" as="b" hint-placeholder-count="2">
+            <div style="display: {{ b.wrapDisp }}; margin-top: {{ b.mt }}; flex-direction: column; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: {{ b.wrapGap }}; align-items: {{ b.wrapAlign }}">
+              <sc-if value="{{ b.hasText }}" hint-placeholder-val="{{ true }}"><section id="{{ b.id }}" data-chapter="{{ b.chap }}" aria-label="{{ b.label }}" style="display: grid; grid-template-columns: {{ b.secCols }}; grid-column: {{ b.secCol }}; grid-row: 1; gap: var(--space-3) var(--gutter); align-items: start; padding-top: {{ b.rulePad }}; border-top: {{ b.ruleW }} solid var(--line-c); scroll-margin-top: calc(var(--header-h) + 24px)">
+                <h2 style="display: {{ b.h2Disp }}; margin: 0; font-family: var(--font-head); font-weight: var(--fw-title); font-size: var(--fs-title); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; max-width: 28ch">{{ b.title }}</h2>
+                <p style="margin: 0; font-size: 16px; line-height: var(--lh-paragraph); max-width: 46ch; text-wrap: pretty; white-space: pre-line; color: var(--text-paragraph)">{{ b.body }}</p>
+              </section></sc-if>
+              <sc-for list="{{ b.groups }}" as="vg" hint-placeholder-count="1">
+                <div style="display: grid; grid-template-columns: {{ vg.cols }}; grid-template-rows: {{ vg.rows }}; grid-column: {{ vg.gCol }}; grid-row: {{ vg.gRow }}; gap: var(--gutter); align-items: start">
+                  <sc-for list="{{ vg.items }}" as="it" hint-placeholder-count="1">
+                    <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; width: 100%; max-width: {{ it.fmw }}; justify-self: center; grid-row: {{ it.gRow }}; grid-column: {{ it.gCol }}">
+                      <div role="button" tabIndex="0" aria-label="{{ it.frameLabel }}" data-zoom-id="{{ it.zi }}" data-no-zoom="{{ it.noZoom }}" onClick="{{ zoomClick }}" onKeyDown="{{ zoomKey }}" style="position: relative; overflow: hidden; box-sizing: border-box; border: {{ it.fb }}; box-shadow: {{ it.fsh }}; border-radius: {{ it.fr }}; aspect-ratio: {{ it.ratio }}; background: {{ it.bg }}; cursor: {{ it.cursor }}">
+                        <sc-if value="{{ it.isBrowser }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0 0 auto 0; height: 32px; z-index: 3; display: flex; align-items: center; justify-content: center; background: var(--paper-100); border-bottom: 1px solid var(--paper-200)"><span style="width: 40%; height: 16px; border-radius: var(--radius-pill); background: var(--paper-50)"></span></div></sc-if>
+                        <sc-if value="{{ it.hasScroll }}" hint-placeholder-val="{{ false }}"><div tabIndex="0" aria-label="{{ it.title }}, scrollable" style="position: absolute; inset: {{ it.scrollTop }} 0 0 0; z-index: 2; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: {{ it.scrollR }}; background: {{ it.scrollBg }}"><img src="{{ it.scrollImg }}" alt="{{ it.title }}" loading="lazy" style="display: block; width: 100%; height: auto"></img></div></sc-if>
+                        <sc-for list="{{ it.marks }}" as="mk" hint-placeholder-count="0"><span style="position: absolute; left: 12px; top: {{ mk.top }}; z-index: 4; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 4px; border-radius: var(--radius-pill); background: var(--paper-50); color: var(--paper-900); font-size: var(--fs-caption); line-height: 1; pointer-events: none"><span style="display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--paper-900); color: var(--paper-50); font-size: 12px">{{ mk.n }}</span>{{ mk.label }}</span></sc-for>
+                        <div aria-hidden="true" style="position: absolute; inset: 0; background-image: repeating-linear-gradient(135deg, {{ it.stripe }} 0 1.5px, transparent 1.5px 20px)"></div>
+                        <div data-gif="{{ it.gif }}" style="position: absolute; inset: 0; z-index: 1; background-image: {{ it.imgCss }}; background-size: cover; background-position: center; transition: transform var(--dur-3) var(--ease-out)" style-hover="transform: scale(var(--hover-scale-media))"></div>
+                        <sc-if value="{{ it.isVideo }}" hint-placeholder-val="{{ false }}">
+                          <video data-vid="{{ it.zi }}" data-late="{{ it.late }}" src="{{ it.video }}" preload="metadata" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: {{ it.vPos }}; display: block"></video>
+                          <sc-if value="{{ it.vOv }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, var(--paper-900) 72%, transparent); backdrop-filter: blur(var(--blur-nav)); -webkit-backdrop-filter: blur(var(--blur-nav)); color: var(--paper-50); line-height: 1; pointer-events: none; opacity: {{ it.vOvOp }}; transition: opacity var(--dur-3) var(--ease-out)"><i class="{{ it.vOvIcon }}" style="font-size: 24px"></i></span></sc-if>
+                          <sc-if value="{{ it.vCtl }}" hint-placeholder-val="{{ false }}">
+                          <div aria-hidden="true" style="position: absolute; inset: auto 0 0 0; z-index: 2; height: 96px; background: linear-gradient(to top, color-mix(in srgb, var(--paper-900) 44%, transparent), transparent); pointer-events: none"></div>
+                          <div style="position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 3; display: flex; flex-direction: column; gap: 12px">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+                              <button type="button" data-v="{{ it.zi }}" onClick="{{ togglePlay }}" onKeyDown="{{ stopKey }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--paper-50); font-family: var(--font-body); font-style: normal; font-weight: var(--fw-regular); font-size: 14px; line-height: 20px; text-shadow: 0 1px 8px color-mix(in srgb, var(--paper-900) 40%, transparent); cursor: pointer; transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover)"><i class="{{ it.playIcon }}" aria-hidden="true" style="font-size: 20px; font-style: normal"></i>{{ it.playLabel }}</button>
+                              <div style="display: flex; align-items: center; gap: 16px"><sc-if value="{{ it.hasSound }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--paper-50); font-family: var(--font-body); font-style: normal; font-weight: var(--fw-regular); font-size: 14px; line-height: 20px; text-shadow: 0 1px 8px color-mix(in srgb, var(--paper-900) 40%, transparent)"><i class="{{ it.soundIcon }}" aria-hidden="true" style="font-size: 20px; font-style: normal"></i>{{ it.soundLabel }}</span></sc-if><button type="button" data-v="{{ it.zi }}" aria-label="Full screen" onClick="{{ openFull }}" onKeyDown="{{ stopKey }}" style="display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--paper-50); font-size: 20px; line-height: 20px; text-shadow: 0 1px 8px color-mix(in srgb, var(--paper-900) 40%, transparent); cursor: pointer; transition: transform var(--dur-2) var(--ease-out)" style-hover="transform: scale(1.1)"><i class="iconoir-expand" aria-hidden="true" style="font-style: normal"></i></button></div>
+                            </div>
+                            <div role="slider" tabIndex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" data-v="{{ it.zi }}" onPointerDown="{{ seekDown }}" onClick="{{ stopKey }}" onKeyDown="{{ seekKey }}" style="margin: -8px 0; padding: 8px 0; cursor: pointer; touch-action: none" style-hover="--sk: 1"><div style="position: relative; height: 4px; border-radius: var(--radius-pill); overflow: hidden; background: color-mix(in srgb, var(--paper-50) 32%, transparent); transform: scaleY(calc(1 + var(--sk, 0) * 0.5)); transition: transform var(--dur-1) var(--ease-out)">
+                              <div data-prog="{{ it.zi }}" style="position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--paper-50)"></div>
+                            </div></div>
+                          </div>
+                          </sc-if>
+                        </sc-if>
+                        <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 1px {{ it.edge }}; pointer-events: none"></div>
+                        <sc-if value="{{ it.noImg }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px); box-sizing: border-box; font-family: var(--font-mono); font-style: var(--font-mono-style); font-size: 12px; line-height: 1.4; color: {{ it.labelFg }}; background: {{ it.labelBg }}; padding: 4px 8px; border-radius: var(--radius-xs)">{{ it.title }}</span></sc-if>
+                      </div>
+                      <sc-if value="{{ it.hasCap }}" hint-placeholder-val="{{ true }}">
+                        <figcaption style="display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-caption); line-height: 1.4; text-wrap: pretty">
+                          <span style="color: {{ it.capC }}">{{ it.caption }}</span>
+                        </figcaption>
+                      </sc-if>
+                    </figure>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </section>
+      </sc-for>
+
+      <nav aria-label="More projects" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--line-c); padding-top: var(--space-4); padding-bottom: var(--space-9)">
+        <a href="{{ prev.href }}" rel="prev" data-tl="prev" onMouseEnter="{{ prev.enter }}" onMouseLeave="{{ navLeave }}" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; color: var(--fg); text-decoration: none; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover)">
+          <span style="font-family: var(--font-mono); font-style: normal; font-weight: var(--fw-regular); font-size: var(--fs-label); letter-spacing: var(--tr-label); text-transform: var(--font-mono-case); color: var(--text-label)">Previous project</span><span aria-hidden="true" style="position: absolute; top: calc(100% + var(--space-3)); left: 0; width: clamp(160px, 16vw, 240px); aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: var(--paper-100); border: 1px solid var(--line-c); box-sizing: border-box; pointer-events: none; opacity: {{ prev.thumbOp }}; transform: translateY({{ prev.thumbY }}); transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out)"><sc-if value="{{ prev.isVid }}" hint-placeholder-val="{{ false }}"><video ref="{{ heroLocalRef }}" src="{{ prev.thumb }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></sc-if><sc-if value="{{ prev.isImg }}" hint-placeholder-val="{{ false }}"><span style="display: block; width: 100%; height: 100%; background-image: {{ prev.thumbCss }}; background-size: cover; background-position: center"></span></sc-if></span>
+          <span style="display: inline-flex; align-items: baseline; gap: 12px; font-family: var(--font-head); font-size: var(--fs-title); line-height: 1.2; letter-spacing: -0.01em"><span data-arrow="1" aria-hidden="true" style="display: inline-block; transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M22 12H2M9 5l-7 7 7 7"></path></svg></span><span style="display: inline-grid; justify-items: start"><span style="grid-area: 1 / 1">{{ prev.title }}</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">{{ prev.title }}</span></span></span>
+        </a>
+        <a href="{{ next.href }}" rel="next" data-tl="1" onMouseEnter="{{ next.enter }}" onMouseLeave="{{ navLeave }}" style="position: relative; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 8px; min-width: 0; color: var(--fg); text-decoration: none; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover)">
+          <span style="font-family: var(--font-mono); font-style: normal; font-weight: var(--fw-regular); font-size: var(--fs-label); letter-spacing: var(--tr-label); text-transform: var(--font-mono-case); color: var(--text-label)">Next project</span><span aria-hidden="true" style="position: absolute; top: calc(100% + var(--space-3)); right: 0; width: clamp(160px, 16vw, 240px); aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: var(--paper-100); border: 1px solid var(--line-c); box-sizing: border-box; pointer-events: none; opacity: {{ next.thumbOp }}; transform: translateY({{ next.thumbY }}); transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out)"><sc-if value="{{ next.isVid }}" hint-placeholder-val="{{ false }}"><video ref="{{ heroLocalRef }}" src="{{ next.thumb }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></sc-if><sc-if value="{{ next.isImg }}" hint-placeholder-val="{{ false }}"><span style="display: block; width: 100%; height: 100%; background-image: {{ next.thumbCss }}; background-size: cover; background-position: center"></span></sc-if></span>
+          <span style="display: inline-flex; align-items: baseline; gap: 12px; font-family: var(--font-head); font-size: var(--fs-title); line-height: 1.2; letter-spacing: -0.01em"><span style="display: inline-grid; justify-items: end"><span style="grid-area: 1 / 1">{{ next.title }}</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">{{ next.title }}</span></span><span data-arrow="1" aria-hidden="true" style="display: inline-block; transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M2 12h20M15 5l7 7-7 7"></path></svg></span></span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <x-import component="Lightbox" from="/Lightbox.js" items="{{ zoomItems }}" index="{{ zoom }}" on-close="{{ closeZoom }}" get-origin="{{ zoomEl }}" hint-size="0,0"></x-import>
+
+  <footer style="position: relative; z-index: 1; background: transparent; color: var(--paper-900); padding: var(--space-7) var(--pad-x) 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-8)">
+    <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.PixelField" fade="top" reach="0.45" style="position: absolute; inset: 0; z-index: -1" hint-size="100%,100%"></x-import>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-6)">
+      <nav aria-label="Elsewhere" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6)">
+        <a href="https://www.linkedin.com/in/bar-mizrahi-y2k/" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">LinkedIn</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">LinkedIn</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
+        <a href="https://www.instagram.com/cherrytabasco/" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">Instagram</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">Instagram</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
+        <a href="https://drive.google.com/file/d/19R_P5eci6k-1KlO7GD1Zp97raF2muJcm/view?usp=share_link" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">CV</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">CV</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
+      </nav>
+    </div>
+    <div aria-hidden="true" style="font-family: var(--font-name); font-style: var(--name-style); font-variation-settings: 'wght' var(--name-wght), var(--name-axes); font-size: 16.6vw; line-height: 0.72; letter-spacing: -0.01em; margin-bottom: -0.06em; white-space: nowrap; user-select: none">L<span style="margin-left: 0.04em">e</span>t<span style="margin-left: -0.01em">’</span><span style="margin-left: -0.09em">s</span><span style="display: inline-block; width: 0.3em"></span>talk<span style="margin-left: 0.02em">!</span></div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;project&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;atera&quot;,&quot;fait&quot;,&quot;peerup&quot;,&quot;twig&quot;,&quot;mishala&quot;],&quot;default&quot;:&quot;atera&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Case study&quot;},&quot;resolutionBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+const snap = r => { const [a, b] = String(r || '3 / 2').split('/').map(parseFloat); return a && b && a < b ? '4 / 5' : '3 / 2'; };
+const V = (title, caption, ratio, img) => ({ title, caption, ratio: img ? ratio : snap(ratio), img });
+const C = (label, title, body) => ({ label, title, body });
+
+const STUDIES = {
+  atera: {
+    title: 'Atera homepage',
+    headline: 'Rebuilding Atera’s homepage around Robin',
+    overview: ['Atera’s shift toward enterprise customers put Robin, its AI agent, at the center of the homepage. As part of the “Let People Work” campaign, we showed how Robin resolves everyday IT issues. The redesign had two conversion goals — increasing free trial sign-ups and generating more demo requests for Robin.', 'I refined the page layouts, led the responsive design and built the web design system. I also defined the photographic direction for the hero and designed the interface frames for animation.'],
+    stat: { figure: '10×', text: 'as many Robin demo requests through the new hero card as the previous homepage generated.' },
+    meta: [['Role', 'In-house Web Designer at Atera'], ['Disciplines', 'Web design, design systems, art direction'], ['Team', 'Aviran Revach, Ira Vasilyeva, Yotam Rapaport and Atera’s Web and SEO teams'], ['Timeline', 'Two months · March 2026 launch']],
+    menu: 'parts',
+    parts: [
+      { part: null, bg: 'paper', chapters: [C(null, null, null)], visuals: [
+        { at: 0, layout: 'full', items: [{ ...V('Homepage on desktop', 'Full homepage scroll on desktop', '16 / 9', null), ratio: '16 / 9', video: 'assets/atera-homepage-desktop-scroll-fs.mp4', bar: true, silent: true }] },
+        { at: 0, layout: 'full', items: [{ ...V('Homepage on mobile', 'Full homepage scroll on mobile', '1080 / 2338', null), ratio: '1080 / 2338', video: 'assets/atera-homepage-mobile-scroll-fs.mp4', maxW: '400px', bar: true, silent: true }] }
+      ] },
+      { part: 'Conversion', bg: 'paper', chapters: [
+        C(null, 'Designing for conversion', 'On desktop, “Start Free Trial” was the primary CTA. On mobile, I gave “Request a Demo” priority so visitors could leave their contact details for a Robin demo.\n\nI adjusted the placement and visual weight of the primary and secondary buttons across breakpoints. These priorities also shaped the order of the content and which actions stayed visible as visitors scrolled.')
+      ], visuals: [] },
+      { part: 'Hero section', bg: 'ink', chapters: [
+        { ...C(null, 'Photographic direction', 'The hero pairs large office settings with medium close-ups of employees, capturing relaxed expressions in everyday situations. Drawing on workplace photography, I combined soft foreground blur and cool office tones with warm light leaks to give the AI-generated imagery a consistent cinematic quality. Yotam Rapaport handled image generation and animation.'), noRule: true },
+        C(null, 'Visualizing Robin’s actions', 'Robin communicates its actions entirely through text. For the homepage hero, we had to invent a visual language for those actions. With no sound or captions, the interface had to tell the story on its own. The challenge was finding the right balance between visibility and subtlety. Too much visual weight would draw attention away from the people in the footage, while too little would make Robin’s actions difficult to follow against a constantly changing background.\n\nThrough several rounds of exploration, I developed a lightweight, translucent interface built around simple icons and concise labels. Each sequence focuses on a single task, from checking an email for phishing to fixing a Bluetooth connection or approving an access request. I reserved Atera’s signature pink for the moment Robin takes action, giving viewers a clear visual cue across all three scenarios.'),
+        C(null, null, 'For tablet and mobile, I reframed each shot and repositioned Robin’s interface to keep both the employee and the action in view. The content and timing of each sequence stayed the same.')
+      ], visuals: [
+        { at: 0, layout: 'pair', items: [V('Nora, Bluetooth repair', '', '1680 / 960', 'assets/atera-graded-nora.png'), V('Kevin, phishing check', '', '1680 / 960', 'assets/atera-graded-kevin.png')] },
+        { at: 1, layout: 'full', items: [V('Robin use cases', '', '3 / 2', 'assets/atera-use-cases-3x2.png?v=2')] },
+        { at: 1, layout: 'full', items: [{ ...V('Access approval clip', '', '1680 / 960', null), ratio: '1680 / 960', video: 'assets/atera-access-approval.mp4' }] },
+        { at: 2, layout: 'full', side: true, items: [{ ...V('Hero on desktop and mobile', '', '5 / 4', null), ratio: '2000 / 1544', vPos: 'center bottom', video: 'assets/atera-hero-side-by-side.mp4' }] }
+      ] },
+      { part: 'Navigation', bg: 'paper', chapters: [
+        C(null, 'Adaptive navigation', 'On desktop, the main navigation is transparent over the hero. It slides out of view as visitors scroll down and reappears as they scroll up. On mobile, it stays visible to keep “Request a Demo” within reach.\n\nBeyond the hero, the navigation background turns white on both devices. Scrolling back restores the transparent background on desktop, while the mobile navigation fades back to dark. I refined the timing of these transitions with the developers.'),
+        C(null, 'Section navigation', 'A dedicated side menu lets visitors explore Atera’s product capabilities without leaving the homepage. On mobile, I adapted it into a horizontally scrollable bar beneath the main navigation, with additional vertical spacing for comfortable tapping and scrolling.')
+      ], visuals: [
+        { at: 0, layout: 'full', items: [{ ...V('Navigation on desktop and mobile', '', '2560 / 852', null), ratio: '2560 / 852', video: 'assets/atera-hero-nav-desktop-mobile.mp4', narrow: { ratio: '4 / 5', video: 'assets/atera-hero-nav-desktop-mobile-vertical.mp4' } }] },
+        { at: 1, layout: 'full', items: [{ ...V('Section navigation on desktop and mobile', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/atera-section-nav-desktop-mobile.mp4', narrow: { ratio: '4 / 5', video: 'assets/atera-section-nav-desktop-mobile-vertical.mp4' } }] }
+      ] },
+      { part: 'Web design system', bg: 'paper', chapters: [
+        C(null, 'A flexible component system', 'We had two months to design Atera’s homepage and Robin’s product page. A capability introduced in a compact homepage module could take up a full section on Robin’s page. The same layout had to accommodate anything from a small visual accent to a full illustration with interactive elements.\n\nI built a Figma library of around 30 components, combining new designs with updates to existing ones. Expanded variants add supporting details below the main content while preserving the structure of the compact version. Images and illustrations share a top-left crop across breakpoints.'),
+        C(null, 'Typography and color', 'Gellix moved from body copy to headlines, replacing Nekst. We introduced Inter for its readability at smaller sizes. The responsive type scale pairs Gellix Semibold with Inter Regular to maintain a clear hierarchy across screen sizes.\n\nWe developed most of the colors and gradients specifically for the website, extending Atera’s brand palette to support product visuals and page layouts. A usage table documents each color’s role.\n\nI handed off the type scale, color guidelines and component variants in a single Figma library for the web team to use across future pages.')
+      ], visuals: [
+        { at: 0, layout: 'full', items: [{ ...V('Homepage component system', '', '16 / 9', null), ratio: '16 / 9', bar: true, silent: true, video: 'assets/atera-component-system.mp4' }] },
+        { at: 0, layout: 'full', only: 'wide', items: [V('Homepage components', '', '3 / 2', 'assets/atera-components-3x2.png?v=2')] },
+        { at: 0, layout: 'full', only: 'narrow', items: [V('Device skills and incident resolution components', '', '4 / 5', 'assets/atera-components-4x5-a.png?v=2')] },
+        { at: 0, layout: 'full', only: 'narrow', items: [V('Forrester, integrations and performance components', '', '4 / 5', 'assets/atera-components-4x5-b.png?v=2')] },
+        { at: 1, layout: 'full', items: [{ ...V('Type and color overview', '', '3 / 2', 'assets/atera-type-color-3x2.png'), narrow: { ratio: '4 / 5', img: 'assets/atera-type-color-4x5.png' } }] }
+      ] }
+    ]
+  },
+  fait: {
+    title: 'AI Hype vs. Real IT',
+    headline: 'One incident, two outcomes',
+    overview: ['For Atera’s Hype vs. Real campaign, I designed the visual language for a film about two product managers whose computers keep freezing. A fictional AI assistant walks one manager through troubleshooting, then hands the issue to a technician. Robin diagnoses the other manager’s problem, applies a fix and closes the ticket. My role was to make that difference visible to IT leaders watching with the sound off.', 'The film premiered on Atera’s social channels in October 2026. The visual language carried through to the campaign landing page, banners, ads and a five-question autonomy test.'],
+    meta: [['Year', '2026'], ['Client', 'Atera, in-house'], ['Role', 'Web Designer · Visual language, color system, chat wireframes and Robin UI'], ['Team', 'Hagar Brockmann, Elad Gaizler, Ilan Lapides, Yotam Rapaport']],
+    menu: 'parts',
+    parts: [
+      { part: 'Design for Film', bg: 'paper', chapters: [
+        C('Design for Film', 'Suggestion vs. execution', 'We drew on two palettes familiar from AI products. Purple gives both sides of the story a shared backdrop. For the fictional assistant, we chose blue-green tones to make it feel like a tool viewers might already know. I used mint to highlight its avatar and controls, while Atera\'s signature pink identifies Robin. When Robin closes the ticket, that pink fills the frame as a gradient.'),
+        C(null, 'Framing the chat', 'I co-designed the wireframes for both chats. The fictional assistant uses emojis and friendly yet unhelpful prompts like “Have you tried restarting your computer?” For Robin, I designed the on-screen chat around the sequence of actions the viewer needs to follow. I kept the interface close to the actual product and showed the fix before the confirmation, so even with the sound off, viewers can tell what “The change has been applied” refers to.')
+      ], visuals: [
+        { at: 0, layout: 'full', items: [{ ...V('Sarah and Ashley', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-sarah-ashley.mp4' }] },
+        { at: 0, layout: 'full', items: [{ ...V('Both laptops freeze', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-laptops-freezing.mp4' }] },
+        { at: 0, layout: 'full', items: [{ ...V('AI hype versus Autonomous IT', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-comparison.mp4' }] },
+        { at: 0, layout: 'pair', items: [V('Fictional assistant styleframe', '', '16 / 9', 'assets/fait-ai-hype.png'), V('Robin styleframe', '', '16 / 9', 'assets/fait-autonomous-ai.png')] },
+        { at: 0, layout: 'pair', items: [{ ...V('Sarah discussing Q4 plans', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-07-q4.mp4' }, { ...V('Ashley, number 44 in the queue', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-08-queue.mp4' }] },
+        { at: 1, layout: 'full', items: [V('Robin home screen', '', '16 / 9', 'assets/fait-sarah-robin.png')] },
+        { at: 1, layout: 'pair', items: [{ ...V('Ashley’s tool suggests a restart', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-try-restarting.mp4' }, { ...V('Robin checks the endpoint', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-01-endpoint.mp4' }] },
+        { at: 1, layout: 'pair', items: [{ ...V('Suggestions versus checks', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-02-ideas.mp4' }, { ...V('Robin identifies the root cause', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-03-root-cause.mp4' }] },
+        { at: 1, layout: 'pair', items: [{ ...V('Ashley’s ticket is escalated', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-06-escalated.mp4' }, { ...V('Robin optimizes the device', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-04-optimized.mp4' }] },
+        { at: 1, layout: 'full', items: [{ ...V('Incident resolved', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-05-resolved.mp4' }] }
+      ] }
+    ]
+  },
+  peerup: {
+    title: 'PeerUp and IMPACT',
+    headline: 'Two ways to say thank you',
+    overview: 'I designed the identities for two employee recognition programs at Atera. PeerUp launched in July 2026 with a claw machine that colleagues could use to celebrate one another. IMPACT followed in September with four printed cards that managers could give alongside a financial reward. I built PeerUp’s identity around the machine and adapted its visual language to bring HR’s concept for IMPACT into print.',
+    meta: [['Year', '2026'], ['Disciplines', 'Brand identity, print, internal campaign'], ['Context', 'In-house at Atera, for the HR team'], ['Role', 'Art direction, logo and mascot design, 3D typography, print and digital design'], ['Team', 'Noa Nizzani, Dana Elmoznino, Atera’s HR team']],
+    credit: 'Created as part of my work at Atera as a Web Designer',
+    menu: 'parts',
+    parts: [
+      { part: 'PeerUp', bg: 'paper', chapters: [
+        C('PeerUp', 'A token of appreciation', 'The lights on the claw machine inspired PeerUp’s Y2K arcade look. I paired Atera’s Hyper Pink with neon pink and cyan, layering holographic gradients, halftone textures and soft clouds into the backgrounds. A rounded 3D wordmark and glossy, oversized type gave lines like “Don’t just think it. Thank it.” the feel of an arcade screen.'),
+        C(null, 'Starry-eyed astronaut', 'The two prizes inside the machine shaped the mascot. I gave the astronaut star-shaped eyes inspired by the furry pink star plush, then carried that shape into the wordmark and headlines.'),
+        C(null, 'From Slack to the claw machine', 'I led the launch design, working with a freelance designer on the Slack teasers and announcement banners, office posters and QR cards for employees’ desks. At the machine, the same identity appeared on the tokens, greeting cards and the machine itself.')
+      ], visuals: [
+        { at: 0, layout: 'para', items: [V('Logo animation', '', '3 / 2', 'assets/peerup-logo.gif')] },
+        { at: 1, layout: 'pair', items: [{ ...V('Mascot animation', '', '3 / 2', 'assets/peerup-mascot-3x2.gif'), narrow: { img: 'assets/peerup-mascot-4x5.gif', ratio: '4 / 5' } }, V('Mascot plush', '', '4 / 5', 'assets/peerup-plush-mascot.png?v=3'), V('Star plush', '', '4 / 5', 'assets/peerup-plush-star.png?v=3')] },
+        { at: 2, layout: 'pair', items: [V('Claw machine', '', '4 / 5', 'assets/peerup-claw.png?v=3'), V('Posters on site', '', '4 / 5', 'assets/peerup-posters-hung.png')] },
+        { at: 2, layout: 'full', items: [{ ...V('Greeting cards', '', '3 / 2', 'assets/peerup-cards-3x2.gif'), narrow: { img: 'assets/peerup-cards-4x5.gif', ratio: '4 / 5' } }] },
+        { at: 2, layout: 'pair', items: [1, 2, 3, 4].map(n => ({ ...V('Poster ' + n, '', '4 / 5', 'assets/peerup-poster-' + n + '.png'), ratio: '1470 / 2050' })) }
+      ] },
+      { part: 'IMPACT', menuLabel: 'IMPACT for management', bg: 'paper', chapters: [
+        C('IMPACT', 'A shared identity for manager recognition', 'IMPACT paired a manager’s personal note with a financial reward. To give that exchange a more formal tone, I shifted the color palette and pared back PeerUp’s arcade styling. I kept the 3D typography, stars and halftone texture so the two programs would still feel related.\n\nI gave each of the three original tiers its own color and star icon. Spark has a single star, Glow adds a trail, and Firework opens into a full burst. When HR added team recognition, I grouped several stars together on the fourth card.\n\nAll four cards share a layout, with ruled space inside for the manager’s note. I designed each card as an A5 sheet that folds to A6 so every tier fits the one envelope format available from our print vendor.'),
+      ], visuals: [
+        { at: 0, layout: 'pair', items: [{ ...V('IMPACT logos', '', '3 / 2', 'assets/impact-logos-3x2.gif'), narrow: { img: 'assets/impact-logos-4x5.gif', ratio: '4 / 5' } }, { ...V('Recognition cards', '', '3 / 2', null), ratio: '3 / 2', video: 'assets/peerup-cards-3x2.mp4', bare: true, narrow: { ratio: '4 / 5', video: 'assets/peerup-cards-4x5.mp4' } }] }
+      ] }
+    ]
+  },
+  twig: {
+    title: 'twig',
+    headline: 'A play kit that sends kids outside',
+    overview: 'twig is a modular nature-play kit designed to get children building outdoors. Developed by a three-person team for a Shenkar course brief built around Tel Aviv’s School for Nature and Society, the project became a shelf-ready product concept with a cohesive visual identity across packaging, cotton drawstring bags, a foldout, posters, photography and video. I designed its custom logotype and screen-printed the two-color artwork directly onto kraft boxes by hand.',
+    meta: [['Year', '2025'], ['Disciplines', 'Brand identity, Packaging, Illustration'], ['Context', 'Shenkar course project'], ['Role', 'Art direction (shared), logotype, illustration, typography, poster, screen printing'], ['Team', 'Ori Eden, Haya Kawar']],
+    credit: 'Created at Shenkar, as part of a three-person team',
+    challenge: 'The brief was to design a shelf-ready kit that encourages children to learn outdoors through play and exploration. The central design challenge was to give the kit a visual identity that communicates its educational purpose and feels as intuitive as the activities themselves. We explored hands-on image-making techniques to bring the tactile quality of outdoor play into the kit’s graphics and packaging.',
+    goals: [],
+    parts: [
+      { part: null, bg: 'paper', chapters: [
+        C('Product', 'Five shapes, any branch', 'twig consists of two sets of five geometric shapes made from birch wood and PVC. Children anchor twigs and other found objects in the ground, then slot the shapes onto them to build freely. Holes in different sizes accommodate branches of varying thicknesses, allowing each structure to begin with whatever is nearby.'),
+        C('Art Direction', 'Before screens took over', 'Together, we developed twig’s art direction around the playful, tactile aesthetic of 1960s and ’70s toys and packaging. This nostalgic approach felt like a natural fit for a hands-on play kit that combines birch wood with industrial PVC.'),
+        C('Logotype', 'Cut from the shapes', 'I designed a custom logotype with heavy, rounded letterforms inspired by the toy’s geometry. The inline cuts echo the slots used to connect the pieces, while the asterisk mirrors the radial slits in the PVC.'),
+        C('Color & Type', 'Ground, PVC, birch', 'Twig’s palette takes its burnt orange from the soil, neon green from the PVC, and cream from the birch. In my illustrations, halftone branches thread through outlines of the pieces to show how they fit together. I paired the blocky wordmark with the softer serifs of Gelica Regular and Italic. For the packaging and other applications, we created a simple diagram of the kit’s five shapes.'),
+        C('Packaging & Print', 'Printed by hand', 'We designed the packaging around a two-color screen-printing process, screen-printing the artwork directly onto kraft boxes by hand. The same visual language extended across cotton drawstring bags, posters, and a five-part foldout. Instead of a traditional instruction manual, the foldout offers playful prompts that encourage kids to go outside, experiment, and make their own rules.'),
+        C('Photography & Video', 'Shot where it’s played', 'We photographed twig outdoors, in the soil and among the real branches children use to play. The team produced stills, a reel of children building with the kit, and a stop-motion film showing structures assembling themselves - all within the product’s natural setting.')
+      ], visuals: [
+        { at: 0, layout: 'pair', items: [V('Five shapes', '', '4 / 5', 'assets/twig-product.png?v=3'), V('Birch shapes', '', '4 / 5', 'assets/twig-shapes.png?v=8')] },
+        { at: 1, layout: 'full', items: [{ ...V('Art direction', '', '3 / 2', 'assets/twig-inspo.png?v=2'), ratio: '3000 / 1329' }] },
+        { at: 2, layout: 'full', items: [V('Logotype', 'Inline cuts and the asterisk, drawn from the kit', '3 / 2', 'assets/twig-wordmark.gif')] },
+        { at: 3, layout: 'pair', items: [{ ...V('Poster', '', '4 / 5', 'assets/twig-poster.jpg'), ratio: '1417 / 1984' }, { ...V('Logotype details', '', '4 / 5', 'assets/twig-poster-2.jpg'), ratio: '1417 / 1984' }] },
+        { at: 4, layout: 'wide-narrow', items: [V('Packaging', 'Two-color screen printing on kraft boxes', '16 / 9', 'assets/twig-packaging.png'), V('Fold-out leaflet', 'Five steps from “go outside” to “just twig”', '4 / 5', 'assets/twig-leaflet.png')] },
+        { at: 4, layout: 'pair', items: [V('Drawstring bags', '', '4 / 5', 'assets/twig-bags.png'), V('Inside the box', '', '4 / 5', 'assets/twig-box-open.png')] },
+        { at: 5, layout: 'pair', items: [{ ...V('Stop-motion', '', '9 / 16', null), ratio: '9 / 16', video: 'assets/twig-stop-motion.mp4' }, { ...V('Children at play', '', '9 / 16', null), ratio: '9 / 16', video: 'assets/twig-children.mp4' }] },
+        { at: 5, layout: 'pair', items: [V('Building outdoors', '', '4 / 5', 'assets/twig-photo-1.png'), V('Play in the soil', '', '4 / 5', 'assets/twig-photo-2.png')] }
+      ] }
+    ]
+  },
+  mishala: {
+    title: 'Mishala font',
+    headline: 'An expressive Hebrew display typeface, released by Fontimonim',
+    overview: 'Mishala is an expressive Hebrew display typeface developed from the earliest logo of HaTzofe (הצופה), a newspaper founded in 1937. I expanded its three original letterforms into a full typeface with alternates and OpenType features. The typeface was released commercially by Fontimonim in 2026 and featured in Movements (תזוזות), a book published by Minus Publishing.',
+    meta: [['Year', '2026'], ['Disciplines', 'Type design'], ['Context', 'Font design course at Shenkar, led by Avraham Kornfeld'], ['Role', 'Type design, OpenType features']],
+    credit: "Designed in Shenkar's font design course, as a solo project",
+    links: { 'Fontimonim': 'https://fontimonim.co.il/font/mishala/', 'Movements': 'https://minusbooks.bigcartel.com/product/movements-local-new-typography' },
+    parts: [
+      { part: null, bg: 'paper', chapters: [
+        C('Letterforms', 'Three letters, one alphabet', 'The source logo contained only three Hebrew letters: ה, צ and פ. I needed to develop the rest of the alphabet without losing the character of those originals. I built the character set around the source logo’s rounded terminals, fluid connections and steady rhythm. Slight geometric structure and strong horizontals give the letters a shared voice. I carried these principles through the alphabet, numerals, punctuation and currency symbols to make the typeface usable beyond the three original forms.'),
+        C('Alternates', 'Calm or curly', 'Selected letters have a restrained basic form and a more expressive swash alternate, giving a headline different levels of energy. Ligatures connect certain letter pairs into flowing shapes, and both the alternates and ligatures are accessible through OpenType features.')
+      ], visuals: [
+        { at: 0, layout: 'pair', items: [V('Specimen', '', '3 / 4', 'assets/mishala-poster.png'), V('Size waterfall', '', '3 / 4', 'assets/mishala-waterfall.png')] },
+        { at: 0, layout: 'pair', items: [V('Numerals', '', '3 / 4', 'assets/mishala-numerals.png'), V('Character set', '', '3 / 4', 'assets/mishala-alphabet.png')] },
+        { at: 1, layout: 'full', items: [V('Calm or curly', '', '3 / 2', 'assets/mishala-curly-glyphs.gif?v=2')] },
+        { at: 1, layout: 'pair', items: [V('Glyph detail', '', '3 / 4', 'assets/mishala-glyph-2.png'), V('Glyph detail', '', '3 / 4', 'assets/mishala-glyph-1.png')] }
+      ] }
+    ]
+  }
+};
+const HERO_LOCAL = { atera: 'assets/atera-hero-thumb.mp4' };
+const LOCAL_VID_REF = el => { if (el && !el.dataset.io) { el.dataset.io = 1; el.muted = true; el.defaultMuted = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); new IntersectionObserver(([en]) => { if (en.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.25 }).observe(el); } };
+const NAV_THUMB = { atera: 'assets/atera-hero-thumb.mp4', fait: 'assets/fait-hero-thumb.mp4', peerup: 'assets/peerup-hero-thumb.mp4', twig: 'assets/twig-wordmark.gif', mishala: 'assets/mishala-curly-glyphs.gif' };
+const ORDER = ['atera', 'fait', 'peerup', 'twig', 'mishala'];
+const BG = { paper: 'var(--paper-50)', ink: 'var(--paper-900)', wash: 'var(--cherry-50)' };
+const HEADER_BG = { paper: 'color-mix(in srgb, var(--paper-50) 92%, transparent)', ink: 'color-mix(in srgb, var(--paper-900) 92%, transparent)', wash: 'color-mix(in srgb, var(--cherry-50) 92%, transparent)' };
+const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const seg = s => s.split(/([\u0590-\u05FF]+)/).filter(Boolean).map(t => ({ t, lang: /[\u0590-\u05FF]/.test(t) ? 'he' : undefined }));
+const segL = (s, links) => { const keys = Object.keys(links || {}); if (!keys.length) return seg(s).map(x => ({ ...x, plain: true })); const re = new RegExp('(' + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')'); return s.split(re).filter(Boolean).flatMap(t => links[t] ? seg(t).map(x => ({ ...x, href: links[t] })) : seg(t).map(x => ({ ...x, plain: true }))); };
+const href = k => '/case-study?p=' + k;
+
+class Component extends DCLogic {
+  heroVidRef = el => {
+    if (!el || el === this._vimeoEl) return; this._vimeoEl = el;
+    const go = () => { const p = new window.Vimeo.Player(el); Promise.all([p.getVideoWidth(), p.getVideoHeight()]).then(([w, hh]) => { if (w && hh) this.setState({ heroVidRatio: w + ' / ' + hh }); }).catch(() => {}); };
+    if (window.Vimeo && window.Vimeo.Player) return go();
+    let s = document.querySelector('script[data-vimeo-api]');
+    if (!s) { s = document.createElement('script'); s.src = 'https://player.vimeo.com/api/player.js'; s.dataset.vimeoApi = '1'; document.head.appendChild(s); }
+    s.addEventListener('load', go, { once: true });
+  };
+  stripRef = React.createRef();
+  goTo = (e, id) => { const el = document.getElementById(id); if (!el) return; e.preventDefault(); const css = getComputedStyle(document.documentElement); const header = parseFloat(css.getPropertyValue('--header-h')) || 56; const strip = window.innerWidth < 1024 ? 44 : 0; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: id === 'overview' ? 0 : el.getBoundingClientRect().top + window.scrollY - header - strip - 24, behavior: reduce ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id); };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, activeId: 'overview', partId: 'intro' };
+
+  navItem(k, side, link) {
+    const t = NAV_THUMB[k], on = this.state.navHover === side && this.state.w >= 1024;
+    this['_ne' + side] = this['_ne' + side] || (() => this.setState({ navHover: side }));
+    return { title: STUDIES[k].title, href: link, thumb: t, isVid: /\.mp4$/.test(t), isImg: !!t && !/\.mp4$/.test(t), thumbCss: t ? "url('" + t + "')" : 'none', thumbOp: on ? 1 : 0, thumbY: on ? '0px' : '-8px', enter: this['_ne' + side] };
+  }
+
+  key() {
+    let q = null;
+    try { q = new URLSearchParams(window.location.search).get('p'); } catch (e) {}
+    if (STUDIES[this.state.pick]) return this.state.pick;
+    if (STUDIES[q]) return q;
+    return (STUDIES[this.props.project] ? this.props.project : 'atera');
+  }
+
+  componentDidMount() {
+    this.mountedAt = Date.now();
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    document.title = STUDIES[this.key()].title + ', Bar Mizrahi';
+    if (!location.hash) { const html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); html.style.scrollBehavior = prev; }
+    this.vidIO = new IntersectionObserver(es => es.forEach(en => { const v = en.target, id = v.dataset.vid; if (en.isIntersecting) { if (!(this.state.vPaused || {})[id] && !this.userPaused?.[id]) { if (['fait', 'atera'].includes(this.key()) && v.paused && v.muted && !(v.duration > 60)) { try { v.currentTime = 0; } catch (e) {} } v.play().catch(() => {}); } } else if (!v.paused) v.pause(); }), { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+    this.blobify = v => { if (v.__blob) return; v.__blob = 1; const src = (v.getAttribute('src') || '').split('#')[0]; if (!src || src.startsWith('blob:')) return; fetch(src).then(r => r.blob()).then(b => { const tm = v.currentTime, wasPlaying = !v.paused; v.src = URL.createObjectURL(b); v.addEventListener('loadedmetadata', () => { try { v.currentTime = tm; } catch (e) {} if (wasPlaying) v.play().catch(() => {}); }, { once: true }); }).catch(() => {}); };
+    this.nearIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { this.nearIO.unobserve(en.target); this.blobify(en.target); } }), { rootMargin: '100% 0px 100% 0px', threshold: 0 });
+    this.lateIO = new IntersectionObserver(es => es.forEach(en => { const v = en.target, id = v.dataset.vid, vh = window.innerHeight; const seen = en.isIntersecting && (en.intersectionRatio >= 0.6 || en.intersectionRect.height >= vh * 0.6); if (seen) { if (!(this.state.vPaused || {})[id] && !this.userPaused?.[id]) { if (!v.__started) { v.__started = 1; try { v.currentTime = 0; } catch (e) {} } v.play().catch(() => {}); } } else if (!v.paused) v.pause(); }), { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
+    this.watchVids = () => document.querySelectorAll('video[data-vid]').forEach(v => { if (!v.__io) { v.__io = 1; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.preload = 'metadata'; if (!/#t=/.test(v.getAttribute('src') || '')) v.setAttribute('src', v.getAttribute('src') + '#t=0.001'); v.load(); (v.dataset.late === '1' ? this.lateIO : this.vidIO).observe(v); this.nearIO.observe(v); } });
+    this.watchVids();
+    this.gifIO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const el = en.target; this.gifIO.unobserve(el); el.style.backgroundImage = `url('${el.dataset.gif}${el.dataset.gif.includes('?') ? '&' : '?'}play=${Date.now()}')`; }), { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+    this.gifNear = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; this.gifNear.unobserve(en.target); this.loadGif(en.target); }), { rootMargin: '100% 0px 100% 0px', threshold: 0 });
+    this.watchGifs = () => document.querySelectorAll('[data-gif]').forEach(el => { if (el.__gnear || !el.dataset.gif) return; el.__gnear = 1; this.gifNear.observe(el); });
+    this.loadGif = el => { if (el.__gio || !el.dataset.gif) return; el.__gio = 1; const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); if (el.__gio === 1) el.style.backgroundImage = `url('${c.toDataURL()}')`; } catch (e) {} if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; this.gifIO.observe(el); }; el.__gio = 1; im.src = el.dataset.gif; };
+    this.watchGifs();
+    const prog = () => { document.querySelectorAll('[data-prog]').forEach(b => { const v = document.querySelector('video[data-vid="' + b.dataset.prog + '"]'); if (v) { const on = !!(this.state.vSound || {})[b.dataset.prog]; if (v.muted === on) v.muted = !on; v.defaultMuted = true; v.volume = on ? 1 : 0; } if (v && v.duration) b.style.width = (v.currentTime / v.duration * 100) + '%'; }); this.progRaf = requestAnimationFrame(prog); };
+    this.progRaf = requestAnimationFrame(prog);
+    this.onResize = () => { this.setState({ w: window.innerWidth }); this.onScroll(); };
+    this.onScroll = () => { if (this.ticking) return; this.ticking = true; requestAnimationFrame(() => { this.ticking = false; this.update(); }); };
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    setTimeout(() => this.update(), 50);
+  }
+  componentDidUpdate(prev, prevState) { if (prevState && prevState.activeId !== this.state.activeId) { const nav = this.stripRef.current, a = nav && nav.querySelector('[aria-current="true"]'); if (a) nav.scrollTo({ left: Math.max(0, a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2), behavior: 'smooth' }); } this.watchVids && this.watchVids(); this.watchGifs && this.watchGifs(); if (Date.now() - (this.mountedAt || 0) > 1500 && prev.project !== this.props.project && STUDIES[this.props.project]) { this.setState({ pick: this.props.project }); window.scrollTo(0, 0); } }
+
+  componentWillUnmount() {
+    this.vidIO && this.vidIO.disconnect();
+    cancelAnimationFrame(this.progRaf);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('scroll', this.onScroll);
+  }
+
+  update() {
+    const mid = window.innerHeight * 0.5;
+    let a = 'overview', pt = 'intro';
+    document.querySelectorAll('[data-chapter]').forEach(el => { if (el.getBoundingClientRect().top < mid) a = el.getAttribute('data-chapter'); });
+    document.querySelectorAll('[data-part]').forEach(el => { if (el.getBoundingClientRect().top < mid) pt = el.getAttribute('data-part'); });
+    if (a === 'challenge') a = 'overview';
+    if (a !== this.state.activeId || pt !== this.state.partId) this.setState({ activeId: a, partId: pt });
+  }
+
+  viewVals(extra) {
+    let inFrame = false, u = null;
+    try { u = new URL(window.location.href); inFrame = u.searchParams.get('frame') === '1'; } catch (e) {}
+    if (inFrame || !u || !(this.props.resolutionBar ?? false)) return { showFrames: false, frames: [] };
+    u.searchParams.set('frame', '1');
+    Object.entries(extra || {}).forEach(([k, val]) => u.searchParams.set(k, val));
+    if (!this._vb) { try { this._vb = JSON.parse(localStorage.getItem('bm-viewer-bar') || '{}'); } catch (e) { this._vb = {}; } }
+    const vw = this.state.vbW ?? this._vb.w ?? 1440, vz = this.state.vbZ ?? this._vb.z ?? 'fit';
+    const set = (k, val) => { const o = { w: vw, z: vz, [k]: val }; try { localStorage.setItem('bm-viewer-bar', JSON.stringify(o)); } catch (e) {} this._vb = o; this.setState({ vbW: o.w, vbZ: o.z }); };
+    const SIZES = [[390, 844, 'Mobile'], [768, 1024, 'Tablet portrait'], [1024, 768, 'Tablet landscape'], [1440, 900, 'Web'], [1920, 1080, 'Large']];
+    const list = vw === 'all' ? SIZES : SIZES.filter(s => s[0] === +vw);
+    const L = list.length ? list : [SIZES[3]];
+    const avail = (this.state.w || window.innerWidth) - 48 - 32 * (L.length - 1);
+    const fit = Math.min(1, avail / L.reduce((a, x) => a + x[0], 0));
+    const s = vw === 'all' || vz === 'fit' ? fit : +vz / 100;
+    const pb = on => ({ on: String(on), bg: on ? 'var(--paper-200)' : 'transparent', fg: on ? 'var(--paper-900)' : 'var(--text-muted)' });
+    const widthBtns = [...SIZES.map(([w, , name]) => ({ name, num: String(w), key: w })), { name: 'All', num: '', key: 'all' }]
+      .map(b => ({ ...b, ...pb(String(b.key) === String(vw)), go: () => set('w', b.key) }));
+    const zoomBtns = ['fit', 35, 50, 75, 100].map(z => ({ name: z === 'fit' ? 'Fit' : z + '%', ...pb(String(z) === String(vz)), go: () => set('z', z) }));
+    return { showFrames: true, widthBtns, zoomBtns, frames: L.map(([w, h, name]) => ({ w, h, s, bw: Math.round(w * s), bh: Math.round(h * s), label: w + ' × ' + h + ', ' + name, src: u.toString() })) };
+  }
+
+  renderVals() {
+    const k = this.key();
+    const S = STUDIES[k];
+    const w = this.state.w;
+    const wide = w >= 1024;
+    const mobile = w < 768;
+    const parts = S.parts.map((p, i) => ({ ...p, id: 'part-' + i }));
+    const cur = parts.find(p => p.id === this.state.partId);
+    const tone = 'paper';
+    const dark = tone === 'ink';
+    const fg = dark ? 'var(--paper-50)' : 'var(--paper-900)';
+    const active = this.state.activeId;
+    const item = (id, label) => ({ id, label, aria: id === active ? 'true' : undefined, color: id === active ? 'var(--fg)' : (dark ? 'var(--paper-500)' : 'var(--text-subtle)'), pillBg: id === active ? 'var(--fg)' : 'transparent', pillFg: id === active ? (dark ? 'var(--paper-900)' : 'var(--paper-50)') : 'var(--fg)', pillBorder: id === active ? 'var(--fg)' : 'currentColor', pillOp: id === active ? 1 : 0.85, tabFg: id === active ? 'var(--fg)' : 'var(--muted-c)', tabW: id === active ? 'var(--fw-strong)' : 'var(--fw-regular)', tabLine: id === active ? 'var(--fg)' : 'transparent', go: e => this.goTo(e, id) });
+    const cols = l => l === 'full' ? 'minmax(0, 1fr)' : l === 'wide-narrow' ? 'var(--track-wide-narrow)' : l === 'five' ? 'repeat(5, minmax(0, 1fr))' : 'repeat(var(--cols-2), minmax(0, 1fr))';
+    const i = ORDER.indexOf(k);
+    const pk = ORDER[(i + ORDER.length - 1) % ORDER.length], nk = ORDER[(i + 1) % ORDER.length];
+    const HERO = { atera: 'assets/atera-hero-v3.png', fait: 'assets/fait-hero.png', twig: 'assets/twig-hero.png', mishala: 'assets/mishala-hero.png?v=2', peerup: 'assets/peerup-hero-v4.png' }[k];
+    const zoomItems = [HERO_LOCAL[k] ? { video: HERO_LOCAL[k], label: S.title + ': hero video', ratio: '16 / 9', noBar: true } : HERO ? { src: HERO, label: S.title + ': hero image', ratio: '16 / 9' } : { label: S.title + ': hero image', ratio: '16 / 9', tone: 'paper' }];
+    const byPart = S.menu === 'parts';
+    const groups = byPart ? [{ part: null, items: [item('overview', 'Overview')].concat(parts.filter(p => p.part).map(p => item(slug(p.part), p.menuLabel || p.part))) }] : [{ part: null, items: [item('overview', 'Overview')] }].concat(parts.map(p => ({ part: p.part, items: p.chapters.filter(c => c.label).map(c => item(slug((p.part ? p.part + ' ' : '') + c.label), c.label)) })));
+    if (!byPart && !groups[1].part) { groups[0].items = groups[0].items.concat(groups[1].items); groups.splice(1, 1); }
+    return {
+      ...this.viewVals({ p: k }),
+      docTitle: (typeof document !== 'undefined' && (document.title = S.title + ', Bar Mizrahi'), S.title + ', Bar Mizrahi'),
+      heroBgProps: { style: { position: 'absolute', inset: 0 } },
+      ...(() => { const vid = { fait: '1250386167?h=9907f71147' }[k]; const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches; const on = !!vid && (this.state.heroPlay === k || !reduce);
+        const play = () => this.setState({ heroPlay: k });
+        return { heroVideoIdle: !!vid && !on, heroVideoOn: on, heroVideoSrc: vid ? 'https://player.vimeo.com/video/' + vid + '&autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&quality=1080p' : '',
+          heroAria: vid ? 'Play video: ' + S.title : 'Enlarge: ' + S.title + ' hero image', heroCursor: vid ? (on ? 'default' : 'pointer') : 'zoom-in',
+          heroClick: vid ? (on ? undefined : play) : (() => this.setState({ zoom: 0 })), heroKey: e => { if (!on && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); vid ? play() : this.setState({ zoom: 0 }); } } }; })(),
+      heroImgCss: HERO ? "url('" + HERO + "')" : 'none',
+      noHeroImg: !HERO,
+      heroLocal: !!HERO_LOCAL[k] && !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches), heroLocalSrc: HERO_LOCAL[k] || '', heroLocalRef: LOCAL_VID_REF,
+      heroRatio: (this.state.heroPlay === k && this.state.heroVidRatio) || '16 / 9',
+      heroVidRef: this.heroVidRef,
+      wide, narrow: !wide,
+      layoutCols: 'minmax(0, 1fr)',
+      asidePos: 'static', headerLinks: [{ label: 'Work', href: '/#work' }, { label: 'About', href: '/about' }],
+      asideTitlePad: '0',
+      layoutGap: mobile ? '24px' : '32px', topPad: '16px', stripRef: this.stripRef,
+      ovPadTop: wide ? 'var(--space-4)' : 'var(--space-5)',
+      metaRowDisp: mobile ? 'grid' : 'flex', metaRowGap: mobile ? '16px' : 'var(--meta-label-gap)', metaLine: mobile, metaRowAlign: mobile ? 'baseline' : 'stretch',
+      metaPadL: mobile ? '0' : 'var(--space-5)', metaPadT: mobile ? '4px' : '0',
+      metaBorderL: mobile ? 'none' : '1px solid var(--line-c)',
+      asideMax: 'auto',
+      pageBg: BG[tone], headerBg: HEADER_BG[tone], fg,
+      muted: dark ? 'var(--text-inverse-muted)' : 'var(--text-muted)',
+      line: dark ? 'var(--paper-800)' : 'var(--border)',
+      p: {
+        ...S,
+        overviewParas: [].concat(S.overview).map(t => ({ seg: segL(t, S.links) })),
+        challengeSeg: seg(S.challenge || ''),
+        meta: S.meta.map(([l, v]) => ({ l, v })),
+        goals: (S.goals || []).map(([title, body], n) => ({ num: String(n + 1), title, body }))
+      },
+      hasChallenge: !!S.challenge,
+      topItems: groups.flatMap(g => g.items.map(it => ({ ...it, stripLabel: it.label }))),
+      parts: parts.map(p => {
+        const d = false;
+        const fix = it0 => { const it = it0.narrow && w < 1024 ? { ...it0, ...it0.narrow } : it0; const zi = zoomItems.length; zoomItems.push(it.video ? { video: it.video, label: it.title, ratio: it.ratio } : it.scrollImg ? { src: it.scrollImg, label: it.title, ratio: it.ratio } : it.img ? { src: it.img, label: it.title, ratio: it.ratio } : { title: it.title, caption: it.caption, ratio: it.ratio, tone: d ? 'dark' : 'paper' }); const isGif = /\.gif(\?|$)/i.test(it.img || ''); return { ...it, zi, gif: isGif ? it.img : undefined, imgCss: it.img && !isGif ? `url('${it.img}')` : 'none', noImg: !it.img && !it.video && !it.swatch && !it.scrollImg, isVideo: !!it.video, vPos: it.vPos || 'center', vCtl: (!!it.video) && !it.bare && (it.bar || !['fait', 'atera'].includes(this.key())), vOv: !!it.video && !it.bare && !it.bar && ['fait', 'atera'].includes(this.key()), vOvIcon: (this.state.vPaused || {})[zi] && this.userPaused?.[zi] ? 'iconoir-pause-solid' : 'iconoir-play-solid', vOvOp: ((this.state.vPaused || {})[zi] && this.userPaused?.[zi]) || (this.state.vFlash || {})[zi] ? 1 : 0, cursor: it.bare ? 'default' : it.video ? 'pointer' : it.scrollImg ? 'default' : 'zoom-in', frameLabel: it.video ? ((this.state.vSound || {})[zi] ? 'Mute: ' : 'Play sound: ') + it.title : 'Enlarge: ' + (it.caption || it.title), playLabel: (this.state.vPaused || {})[zi] ? 'Play' : 'Pause', playIcon: (this.state.vPaused || {})[zi] ? 'iconoir-play' : 'iconoir-pause', soundIcon: (this.state.vSound || {})[zi] ? 'iconoir-sound-high' : 'iconoir-sound-off', soundLabel: (this.state.vSound || {})[zi] ? 'Sound on' : 'Muted, click for sound', hasSound: !it.silent, late: it.bar ? '1' : '0', hasCap: !!it.caption, noZoom: it.scrollImg || it.bare ? 'true' : 'false', fb: it.baked ? 'none' : it.phone ? '8px solid var(--paper-100)' : (it.browser || it.framed) ? '1px solid var(--paper-200)' : 'none', scrollImg: it.scrollImg, hasScroll: !!it.scrollImg, scrollTop: it.browser ? '32px' : '0px', isBrowser: !!it.browser, fsh: it.phone ? '0 0 0 1px var(--paper-200)' : 'none', fr: it.baked ? '0' : it.phone || it.browser ? '24px' : 'var(--radius-sm)', fmw: it.phone ? '320px' : it.maxW || 'none', marks: it.marks || [], bg: it.swatch || ((it.img || it.video || it.baked) ? 'transparent' : d ? 'var(--paper-800)' : 'var(--surface-placeholder)'), stripe: (it.img || it.video || it.swatch || it.scrollImg) ? 'transparent' : d ? 'var(--paper-700)' : 'var(--paper-300)', labelBg: d ? 'var(--paper-900)' : 'var(--paper-50)', labelFg: d ? 'var(--paper-50)' : 'var(--text-muted)', scrollR: it.browser ? '0 0 23px 23px' : it.phone ? '16px' : '0', scrollBg: it.baked ? 'transparent' : 'var(--paper-50)', edge: it.phone || it.baked || it.browser ? 'transparent' : d ? 'var(--line-inverse)' : 'var(--paper-100)', capC: d ? 'var(--paper-400)' : 'var(--paper-600)' }; };
+        return {
+          id: p.id, aria: p.part || S.title,
+          blocks: p.chapters.map((c, ci) => { const vs = p.visuals.filter(v => v.at === ci && (!v.only || (v.only === 'narrow') === (w < 1024))); const side = !mobile && !c.title && !!c.body && vs.length >= 1 && vs[0].items.length === 1 && (vs[0].side || vs[0].items[0].ratio === '4 / 5'); return {
+            side, mt: ci > 0 && (!c.title || !c.label) ? 'calc(var(--cs-chapter-gap) - var(--cs-section-gap))' : '0', wrapDisp: side ? 'grid' : 'flex', wrapGap: side ? 'var(--cs-block-gap) var(--gutter)' : 'var(--cs-block-gap)', wrapAlign: side ? 'start' : 'stretch', secCols: side ? 'minmax(0, 1fr)' : 'repeat(var(--cols-2), minmax(0, 1fr))', secCol: side ? '2' : 'auto', grpCol: side ? '1' : 'auto', grpRow: side ? '1' : 'auto', h2Disp: c.title || !side ? 'block' : 'none',
+            ...c, label: c.label || c.title || S.title, hasText: !!(c.title || c.body), rulePad: !c.noRule && c.title && (ci === 0 || c.label) ? 'var(--chapter-rule-pad)' : '0', ruleW: !c.noRule && c.title && (ci === 0 || c.label) ? 'var(--chapter-rule)' : '0px',
+            id: byPart ? (ci === 0 && p.part ? slug(p.part) : c.title ? slug(c.title) : undefined) : c.label ? slug((p.part ? p.part + ' ' : '') + c.label) : undefined,
+            chap: byPart ? (p.part ? slug(p.part) : 'overview') : slug((p.part ? p.part + ' ' : '') + (c.label || (p.chapters.slice(0, ci).reverse().find(x => x.label) || {}).label || '')),
+            groups: vs.map((v, gi) => v.layout === 'stack' ? (() => { const its = v.items.map(fix); const [rw, rh] = String(its[0].ratio).split('/').map(Number); const r = rh / rw, k = 2.5 + r; return { cols: mobile ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr) calc((100% - var(--gutter)) * ' + (r / k).toFixed(4) + ' - var(--gutter) / ' + k.toFixed(4) + ')', rows: mobile ? 'none' : 'auto auto 1fr', items: its.map((it, j) => ({ ...it, gCol: mobile ? (j === 0 ? '1 / -1' : 'auto') : (j === 0 ? '1' : '2'), gRow: mobile ? 'auto' : (j === 0 ? '1 / span 3' : String(j)) })) }; })() : ({ cols: side && gi === 0 ? 'minmax(0, 1fr)' : v.items.length < 2 ? cols(v.layout) : (v.items.length >= 4 && w <= 768) ? 'repeat(2, minmax(0, 1fr))' : mobile ? 'minmax(0, 1fr)' : v.items.map(it => { const [a, b] = it.ratio.split('/').map(Number); return `minmax(0, ${(a / b).toFixed(4)}fr)`; }).join(' '), items: v.layout === 'para' && !mobile ? v.items.map(fix).map(it => ({ ...it, gCol: '2' })) : v.items.map(fix) })).map((g, gi) => ({ ...g, gCol: side ? (gi === 0 ? '1' : '1 / -1') : 'auto', gRow: side ? (gi === 0 ? '1' : 'auto') : 'auto' }))
+          }; })
+        };
+      }),
+      hasStat: !!S.stat, statFigure: S.stat ? S.stat.figure : '', statText: S.stat ? S.stat.text : '',
+      zoomItems, zoom: this.state.zoom ?? null,
+      stopKey: e => e.stopPropagation(),
+      seekDown: e => { e.stopPropagation(); e.preventDefault(); const el = e.currentTarget, v = document.querySelector('video[data-vid="' + el.dataset.v + '"]'); if (!v || !v.duration) return; const go = x => { const r = el.getBoundingClientRect(); v.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * v.duration; }; go(e.clientX); const mv = ev => go(ev.clientX), up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }; window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); },
+      seekKey: e => { e.stopPropagation(); const v = document.querySelector('video[data-vid="' + e.currentTarget.dataset.v + '"]'); if (!v || !v.duration) return; if (e.key === 'ArrowRight') { e.preventDefault(); v.currentTime = Math.min(v.duration, v.currentTime + 5); } else if (e.key === 'ArrowLeft') { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime - 5); } },
+      openFull: e => { e.stopPropagation(); const id = e.currentTarget.dataset.v; const v = document.querySelector('video[data-vid="' + id + '"]'); if (v) v.pause(); this.setState({ zoom: Number(id) }); },
+      togglePlay: e => { e.stopPropagation(); const id = e.currentTarget.dataset.v; const v = document.querySelector('video[data-vid="' + id + '"]'); if (!v) return; this.userPaused = this.userPaused || {}; if (v.paused) { v.play(); this.userPaused[id] = false; } else { v.pause(); this.userPaused[id] = true; } this.setState(s => ({ vPaused: { ...(s.vPaused || {}), [id]: v.paused } })); },
+      zoomClick: e => { if (e.currentTarget.dataset.noZoom === 'true') return; const v = e.currentTarget.querySelector('video[data-vid]'); if (v && ['fait', 'atera'].includes(this.key())) { const id = v.dataset.vid, zid = Number(e.currentTarget.dataset.zoomId); clearTimeout(this.clickT); if (e.detail >= 2) { this.setState({ zoom: zid }); return; } this.clickT = setTimeout(() => { this.userPaused = this.userPaused || {}; const resume = v.paused; if (resume) { v.play().catch(() => {}); this.userPaused[id] = false; } else { v.pause(); this.userPaused[id] = true; } this.flashT = this.flashT || {}; clearTimeout(this.flashT[id]); this.setState(s => ({ vPaused: { ...(s.vPaused || {}), [id]: !resume }, vFlash: { ...(s.vFlash || {}), [id]: resume } })); if (resume) this.flashT[id] = setTimeout(() => this.setState(s => ({ vFlash: { ...(s.vFlash || {}), [id]: false } })), 1000); }, 250); return; } if (v) { const id = v.dataset.vid; v.muted = !v.muted; if (!v.muted && v.paused) v.play(); this.setState(s => ({ vSound: { ...(s.vSound || {}), [id]: !v.muted }, vPaused: { ...(s.vPaused || {}), [id]: v.paused } })); return; } this.setState({ zoom: Number(e.currentTarget.dataset.zoomId) }); },
+      zoomKey: e => { if (e.currentTarget.dataset.noZoom === 'true') return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ zoom: Number(e.currentTarget.dataset.zoomId) }); } },
+      closeZoom: this.closeZoom || (this.closeZoom = () => this.setState({ zoom: null })),
+      zoomEl: this.zoomEl || (this.zoomEl = i => document.querySelector('[data-zoom-id="' + i + '"]')),
+      navLeave: this.navLeave || (this.navLeave = () => this.setState({ navHover: null })),
+      prev: this.navItem(pk, 'prev', href(pk)),
+      next: this.navItem(nk, 'next', href(nk))
+    };
+  }
+}
+</script>
+</body>
+</html>

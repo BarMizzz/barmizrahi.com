@@ -1,0 +1,174 @@
+/* Five design points. Mobile-first: :root holds the 390 values, each media query takes over from its point up.
+   mobile 390 (0-767) · tablet 768 (768-1023) · laptop 1024 (1024-1439) · desktop 1440 (1440-1919) · wide 1920 (1920+)
+   Every value is a multiple of 4. JS that has to branch uses components/layout/Breakpoints (same widths). */
+:root {
+  /* Layout */
+  --pad-x: 16px; /* @kind spacing */ /* page side margin: 16 / 24 / 48 / 80 / 120 */
+  --header-h: 64px; /* @kind spacing */ /* 64 / 72 / 80 / 96 / 100 */
+  --gutter: 16px; /* @kind spacing */
+  --section-y: 72px; /* @kind spacing */
+  --stack-y: 64px; /* @kind spacing */
+  --grid-cols: 4; /* @kind other */
+  --nav-gap: 16px; /* @kind spacing */
+  --nav-pill-h: 44px; /* @kind spacing */ /* header pills: 44 / 44 / 48 / 48 / 52 */
+  --nav-logo-gap: 20px; /* @kind spacing */ /* logo to first link inside the nav pill: 20 / 20 / 32 / 40 / 48 */
+  --fs-nav: 14px; /* @kind font */ /* header links: 14 / 14 / 16 / 16 / 16 */
+  --fs-header-name: 20px; /* @kind font */ /* header name: 20 / 20 / 24 / 24 / 24 */
+  --fs-meta-label: 12px; /* @kind font */ /* project-detail labels (Year, Role): 12 / 12 / 14 / 14 / 14 */
+  --meta-label-gap: 4px; /* @kind spacing */ /* label to its answer when stacked */
+  --sidebar-w: 100%; /* @kind spacing */ /* case-study sidebar; full width (stacked) below laptop */
+  --content-max-w: clamp(1120px, calc(66.667vw + 160px), 1440px); /* @kind spacing */ /* page content + nav max width: 1120 at 1440 (160 per side), 1440 at 1920 (240 per side), scales between */
+  --page-x: max(var(--pad-x), calc((100vw - var(--content-max-w)) / 2)); /* @kind spacing */ /* side margin that centers the --content-max-w column; never less than --pad-x. Screens set --pad-x: var(--page-x) on their root */
+
+  /* Columns: use as repeat(var(--cols-2), minmax(0, 1fr)) */
+  --cols-2: 1; /* @kind other */ /* title + paragraph, overview, media pairs */
+  --cols-3: 1; /* @kind other */ /* goal cards */
+  --cols-play: 2; /* @kind other */ /* Playground tiles */
+  --cols-meta: 2; /* @kind other */ /* MetaRow */
+  --track-wide-narrow: minmax(0, 1fr); /* @kind other */ /* 3:2 + 4:5 row; 15fr / 8fr keeps both the same height */
+  --work-cols: minmax(0, 1fr); /* @kind other */ /* homepage work row: info column + cover */
+  --work-gap: 12px; /* @kind spacing */ /* info to cover */
+  --work-info-gap: 8px; /* @kind spacing */
+  --work-headline-display: none; /* @kind other */ /* overview headline only beside the cover */
+  --work-meta-rule: 0px; /* @kind spacing */
+  --work-meta-pad: 0px; /* @kind spacing */
+  --work-info-max: 100%; /* @kind other */
+  --work-info-position: static; /* @kind other */ /* sticky once info sits beside the cover; static ignores top */
+
+  /* Type */
+  --fs-hero-sub: 20px; /* @kind font */
+  --fs-title-lg: 28px; /* @kind font */ /* homepage headlines: project names, section titles, footer email */
+  --fs-title: 24px; /* @kind font */ /* case-study headlines: sidebar title, chapter titles */
+  --fs-handle: 12px; /* @kind font */
+  --fs-display: 52px; /* @kind font */
+  --fs-h1: 40px; /* @kind font */
+  --fs-h2: 32px; /* @kind font */
+  --fs-h3: 24px; /* @kind font */
+  --fs-lead: 20px; /* @kind font */
+  --fs-body-lg: 16px; /* @kind font */
+  --fs-body: 16px; /* @kind font */
+
+  /* Touch: extra invisible hit area around small links (coarse pointers only) */
+  --hit-y: 0px; /* @kind spacing */
+
+  /* Case study rhythm (1440 and 1920 share the desktop values) */
+  --cs-part-gap: 128px; /* @kind spacing */ /* between chapters (parts: overview, chapter groups, prev/next): 128 / 160 / 192 / 256, kept above --cs-section-gap */
+  --cs-section-gap: 96px; /* @kind spacing */ /* between sections within a chapter: 96 / 120 / 144 / 192 */
+  --cs-chapter-gap: 48px; /* @kind spacing */ /* between chapter + visuals blocks */
+  --cs-block-gap: 24px; /* @kind spacing */ /* chapter text to its visuals */
+  --goal-pad: 16px; /* @kind spacing */ /* GoalCard inner padding: 16 / 20 / 20 / 24 / 24 */
+  --chapter-rule: 0px; /* @kind spacing */ /* hairline above each chapter; none at 390 and 768 */
+  --chapter-rule-pad: 0px; /* @kind spacing */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pad-x: 24px;
+    --header-h: 72px;
+    --grid-cols: 8; /* @kind other */
+    --cols-2: 2; /* @kind other */
+    --cols-3: 3; /* @kind other */
+    --track-wide-narrow: minmax(0, 15fr) minmax(0, 8fr); /* @kind other */
+    --fs-hero-sub: 24px;
+    --fs-title-lg: 32px;
+    --fs-title: 28px;
+    --fs-display: 56px;
+    --cs-part-gap: 160px;
+    --cs-section-gap: 120px;
+    --cs-chapter-gap: 64px;
+    --cs-block-gap: 32px;
+    --goal-pad: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --pad-x: 48px;
+    --header-h: 80px;
+    --fs-nav: 16px;
+    --fs-header-name: 24px;
+    --fs-meta-label: 14px;
+    --section-y: 96px;
+    --stack-y: 80px;
+    --grid-cols: 12; /* @kind other */
+    --nav-gap: 20px;
+    --nav-pill-h: 48px;
+    --nav-logo-gap: 32px;
+    --sidebar-w: 200px;
+    --cols-play: 4; /* @kind other */
+    --cols-meta: 4; /* @kind other */
+    --work-cols: 320px minmax(0, 1fr); /* @kind other */
+    --work-info-position: sticky; /* @kind other */
+    --work-gap: 16px;
+    --work-info-gap: 12px;
+    --work-headline-display: block; /* @kind other */
+    --work-meta-rule: 1px;
+    --work-meta-pad: 12px;
+    --work-info-max: 400px; /* @kind other */
+    --fs-display: 72px;
+    --fs-h1: 48px;
+    --fs-h2: 36px;
+    --fs-title: 24px;
+    --cs-part-gap: 192px;
+    --cs-section-gap: 144px;
+    --cs-chapter-gap: 80px;
+    --cs-block-gap: 40px;
+    --chapter-rule: 1px;
+    --chapter-rule-pad: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --pad-x: 80px;
+    --header-h: 96px;
+    --gutter: 24px;
+    --section-y: 128px;
+    --stack-y: 112px;
+    --nav-gap: 28px;
+    --nav-logo-gap: 40px;
+    --sidebar-w: 232px;
+    --work-cols: 400px minmax(0, 1fr); /* @kind other */
+    --fs-hero-sub: 28px;
+    --fs-handle: 16px;
+    --fs-display: 104px;
+    --fs-h1: 72px;
+    --fs-h2: 48px;
+    --fs-h3: 28px;
+    --fs-lead: 24px;
+    --fs-body-lg: 20px;
+    --cs-part-gap: 256px;
+    --cs-section-gap: 192px;
+    --cs-chapter-gap: 96px;
+    --cs-block-gap: 48px;
+    --goal-pad: 24px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --pad-x: 120px;
+    --header-h: 100px;
+    --gutter: 32px;
+    --section-y: 176px;
+    --stack-y: 152px;
+    --nav-gap: 36px;
+    --nav-pill-h: 52px;
+    --nav-logo-gap: 48px;
+    --sidebar-w: 256px;
+    --fs-hero-sub: 44px;
+    --fs-title-lg: 40px;
+    --fs-title: 28px;
+    --fs-display: 140px;
+    --fs-h1: 96px;
+    --fs-h2: 64px;
+    --fs-h3: 36px;
+    --fs-lead: 32px;
+    --fs-body-lg: 24px;
+    --fs-body: 20px;
+  }
+}
+
+@media (pointer: coarse) {
+  :root { --hit-y: 12px; }
+}

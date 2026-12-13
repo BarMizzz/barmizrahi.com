@@ -1,0 +1,8 @@
+html { scroll-behavior: smooth; }
+em, i, cite { font-style: normal; } /* no italics outside Fraunces */
+html, body { margin: 0; background: var(--surface-page); color: var(--text-body); font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: var(--text-accent); }
+:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); border-radius: 4px; }
+[lang="he"] { font-feature-settings: normal; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

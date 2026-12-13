@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.__resources={
+"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"/vendor/react.production.min.js",
+"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"/vendor/react-dom.production.min.js"
+};</script>
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>About, Bar Mizrahi</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/ds-bundle.js"></script>
+<style>
+a:hover{color:inherit}
+[data-tl]:hover [data-arrow],[data-tl]:focus-visible [data-arrow]{transform:translate(var(--hover-nudge),calc(var(--hover-nudge) * -1))}
+</style>
+<link rel="stylesheet" href="/vendor/iconoir-subset.css">
+</helmet>
+<div style="min-height: 100vh; overflow-x: clip; font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--paper-900); background: var(--paper-50); --pad-x: var(--page-x)">
+  <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.SiteHeader" current="About" links="{{ headerLinks }}" home-href="/" hint-size="100%,72px"></x-import>
+
+  <main style="position: relative; z-index: 1; --fs-about: 16px; padding: var(--space-7) var(--pad-x) calc(var(--section-y) * 2)">
+    <section aria-labelledby="about-h" style="display: flex; flex-direction: column; gap: var(--space-6)">
+    <div style="display: grid; grid-template-columns: {{ aboutCols }}; gap: var(--space-6) var(--gutter); align-items: start">
+      <div style="grid-column: {{ textCol }}; display: flex; flex-direction: column; gap: var(--space-6); min-width: 0">
+        <h1 id="about-h" style="margin: 0; font-family: var(--font-head); font-weight: var(--fw-hover); font-size: var(--fs-title-lg); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance">I’m Bar Mizrahi,<span style="display: {{ h1Break }}"></span> a web and brand designer based in Tel Aviv.</h1>
+        <div style="display: flex; flex-direction: column; gap: var(--space-5); max-width: 640px">
+          <p style="margin: 0; font-size: var(--fs-about); line-height: var(--lh-paragraph); color: var(--text-paragraph); text-wrap: pretty">I design visual identities and the websites and campaigns that grow out of them. I&nbsp;love&nbsp;giving an idea a visual world of its own, then figuring out how it moves on screen, what&nbsp;it&nbsp;looks like in print, and which details make it feel like the same brand everywhere.</p>
+          <p style="margin: 0; font-size: var(--fs-about); line-height: var(--lh-paragraph); color: var(--text-paragraph); text-wrap: pretty">Most recently, I was a web designer on Atera’s brand team. I art-directed AI imagery for the homepage and built the components behind the site. I also designed the campaign film and defined the campaign’s visual language. In my independent work, I&nbsp;designed <a href="https://fontimonim.co.il/font/mishala/" target="_blank" rel="noopener" style="color: var(--paper-900); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: font-weight var(--dur-2) var(--ease-out)" style-hover="font-weight: var(--fw-hover); color: var(--paper-900)">Mishala</a>, a Hebrew typeface based on a 1937 newspaper logo, now available in Fontimonim.</p>
+          <p style="margin: 0; font-size: var(--fs-about); line-height: var(--lh-paragraph); color: var(--text-paragraph); text-wrap: wrap">Off the clock, I collect CDs and design books. Album covers are what first drew me to design. There’s something about fitting everything an artist wants to say into a 12 cm square. I also have a weakness for <em style="font-style: normal; font-weight: 500; color: var(--text-accent)">pink</em>, and I sneak it into every project I&nbsp;can. This&nbsp;site&nbsp;included&nbsp;:)</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(var(--cols-2), minmax(0, 1fr)); gap: var(--space-5) calc(var(--gutter) * 2)">
+          <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+            <h2 style="margin: 0; font-size: 16px; font-weight: var(--fw-regular); color: var(--text-label)">Education</h2>
+            <p style="margin: 0; font-size: 16px; line-height: var(--lh-paragraph); color: var(--text-paragraph)">B.Des. in Visual Communication<br>Shenkar College of Engineering, Design and Art</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+            <h2 style="margin: 0; font-size: 16px; font-weight: var(--fw-regular); color: var(--text-label)">Selected publications</h2>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px">
+              <li style="margin: 0; font-size: 16px; line-height: var(--lh-paragraph); color: var(--text-paragraph)"><a href="https://www.hamigdalor.co.il/item/9999900299380/תזוזות-טיפוגרפיה-מקומית-חדשה/" target="_blank" rel="noopener" style="color: var(--paper-900); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: font-weight var(--dur-2) var(--ease-out)" style-hover="font-weight: var(--fw-hover); color: var(--paper-900)">Movements: New Local Typography</a></li>
+              <li style="margin: 0; font-size: 16px; line-height: var(--lh-paragraph); color: var(--text-paragraph)"><a href="https://asufadesign.co.il/pages/מהדורת-התריסר-2025" target="_blank" rel="noopener" style="color: var(--paper-900); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: font-weight var(--dur-2) var(--ease-out)" style-hover="font-weight: var(--fw-hover); color: var(--paper-900)">Asufa’s 2025 Passover Haggadah</a></li>
+            </ul>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5)">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-3)">
+          <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.Button" href="https://drive.google.com/file/d/19R_P5eci6k-1KlO7GD1Zp97raF2muJcm/view?usp=share_link" target="_blank" rel="noopener" variant="solid" size="md" dc-props="{{ btnProps }}" hint-size="112px,44px"><span style="display: inline-flex; align-items: center; gap: 8px; line-height: 1; vertical-align: middle"><i class="iconoir-page" aria-hidden="true" style="display: block; font-size: 20px; font-style: normal; line-height: 1"></i>CV</span></x-import>
+          <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.Button" href="mailto:barmizrahi2000@gmail.com" variant="outline" size="md" dc-props="{{ btnProps }}" hint-size="112px,44px"><span style="display: inline-flex; align-items: center; gap: 8px; line-height: 1; vertical-align: middle"><i class="iconoir-mail" aria-hidden="true" style="display: block; font-size: 20px; font-style: normal; line-height: 1"></i>Email</span></x-import>
+          <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.Button" href="https://www.linkedin.com/in/bar-mizrahi-Y2K" target="_blank" rel="noopener" variant="outline" size="md" dc-props="{{ btnProps }}" hint-size="112px,44px"><span style="display: inline-flex; align-items: center; gap: 8px; line-height: 1; vertical-align: middle"><i class="iconoir-linkedin" aria-hidden="true" style="display: block; font-size: 20px; font-style: normal; line-height: 1"></i>LinkedIn</span></x-import>
+        </div>
+        <a href="https://fontimonim.co.il/bar-mizrahi/" target="_blank" rel="noopener" data-tl="ext" style="position: relative; display: inline-flex; align-items: baseline; gap: 8px; padding-bottom: 4px; color: var(--paper-900); text-decoration: none; font-size: 16px; line-height: 1.2; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px; transition: font-weight var(--dur-2) var(--ease-out)" style-hover="font-weight: var(--fw-hover); color: var(--paper-900)"><span>Read my Fontimonim interview (Hebrew)</span><span data-arrow="1" aria-hidden="true" style="display: inline-block; font-weight: var(--fw-regular); transition: transform var(--dur-2) var(--ease-out)">↗</span></a>
+        </div>
+      </div>
+      <div style="grid-column: {{ imgCol }}; order: {{ imgOrder }}; width: 100%; max-width: {{ imgMax }}; position: {{ imgPos }}; top: calc(var(--header-h) + var(--space-5))">
+        <div onMouseMove="{{ pxMove }}" onMouseLeave="{{ pxLeave }}" style="position: relative; overflow: hidden; border-radius: var(--radius-sm); aspect-ratio: 4 / 5; background: var(--paper-100)">
+          <img src="assets/bar-portrait.png" alt="Portrait of Bar Mizrahi" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+          <canvas ref="{{ pxRef }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+          <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--paper-100); pointer-events: none"></div>
+        </div>
+      </div>
+    </div>
+        <div style="display: grid; grid-template-columns: repeat(var(--cols-2), minmax(0, 1fr)); gap: var(--space-6) var(--gutter); grid-column: 1 / -1">
+          <div style="display: flex; flex-direction: column; gap: var(--space-3)">
+            <h2 style="margin: 0; font-size: 16px; font-weight: var(--fw-regular); color: var(--text-label)">Skills</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{ skills }}" as="s" hint-placeholder-count="7"><x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.Tag" dc-props="{{ tagProps }}" hint-size="120px,32px">{{ s }}</x-import></sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-3)">
+            <h2 style="margin: 0; font-size: 16px; font-weight: var(--fw-regular); color: var(--text-label)">Tools</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{ tools }}" as="s" hint-placeholder-count="7"><x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.Tag" dc-props="{{ tagProps }}" hint-size="120px,32px">{{ s }}</x-import></sc-for>
+            </div>
+          </div>
+        </div>
+    </section>
+  </main>
+
+  <footer style="position: relative; z-index: 1; background: transparent; color: var(--paper-900); padding: var(--space-7) var(--pad-x) 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-8)">
+    <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.PixelField" fade="top" reach="0.45" style="position: absolute; inset: 0; z-index: -1" hint-size="100%,100%"></x-import>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-6)">
+      <nav aria-label="Elsewhere" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6)">
+        <a href="https://www.linkedin.com/in/bar-mizrahi-y2k/" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">LinkedIn</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">LinkedIn</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
+        <a href="https://www.instagram.com/cherrytabasco/" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">Instagram</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">Instagram</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
+        <a href="https://drive.google.com/file/d/19R_P5eci6k-1KlO7GD1Zp97raF2muJcm/view?usp=share_link" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">CV</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">CV</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
+      </nav>
+    </div>
+    <div aria-hidden="true" style="font-family: var(--font-name); font-style: var(--name-style); font-variation-settings: 'wght' var(--name-wght), var(--name-axes); font-size: 16.6vw; line-height: 0.72; letter-spacing: -0.01em; margin-bottom: -0.06em; white-space: nowrap; user-select: none">L<span style="margin-left: 0.04em">e</span>t<span style="margin-left: -0.01em">’</span><span style="margin-left: -0.09em">s</span><span style="display: inline-block; width: 0.3em"></span>talk<span style="margin-left: 0.02em">!</span></div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440 };
+  pxRef = React.createRef();
+  ptr = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0, last: 0 };
+  nz(x, y, z) {
+    const H = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967295; };
+    const M = (a, b, f) => a + (b - a) * f, xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    let u = x - xi, v = y - yi, w = z - zi; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w);
+    const a = M(M(H(xi, yi, zi), H(xi + 1, yi, zi), u), M(H(xi, yi + 1, zi), H(xi + 1, yi + 1, zi), u), v);
+    const b = M(M(H(xi, yi, zi + 1), H(xi + 1, yi, zi + 1), u), M(H(xi, yi + 1, zi + 1), H(xi + 1, yi + 1, zi + 1), u), v);
+    return M(a, b, w);
+  }
+  pxMove = e => {
+    const cv = this.pxRef.current; if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), p = this.ptr;
+    p.tx = (e.clientX - r.left) * dpr; p.ty = (e.clientY - r.top) * dpr;
+    if (!p.a) { p.x = p.tx; p.y = p.ty; }
+    p.ta = 1; p.last = performance.now();
+    if (!this.raf) this.raf = requestAnimationFrame(this.pxDraw);
+  };
+  pxLeave = () => { this.ptr.ta = 0; };
+  pxDraw = time => {
+    this.raf = 0; const cv = this.pxRef.current; if (!cv) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), Hh = Math.round(cv.clientHeight * dpr);
+    if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; this.pat = null; }
+    const ctx = cv.getContext('2d'), p = this.ptr, t = time / 1000;
+    if (!this.pat) { const q = Math.max(1, Math.round(dpr)) * 2, pc = document.createElement('canvas'); pc.width = pc.height = q * 2; const g = pc.getContext('2d'); g.fillStyle = '#FE7DD7'; g.fillRect(0, 0, q, q); g.fillRect(q, q, q, q); this.pat = ctx.createPattern(pc, 'repeat'); this.ps = q * 2; }
+    if (p.ta && performance.now() - p.last > 1600) p.ta = 0;
+    const now = performance.now(), dt = Math.min(64, now - (this.lt || now)); this.lt = now;
+    this.fo = p.ta ? 1 : Math.max(0, (this.fo || 0) - dt / 700);
+    p.x += (p.tx - p.x) * 0.05; p.y += (p.ty - p.y) * 0.05; p.a += (p.ta - p.a) * 0.03; if (p.a < 0.01) p.a = 0;
+    ctx.clearRect(0, 0, W, Hh);
+    const c = Math.max(this.ps, Math.round(16 * dpr / this.ps) * this.ps), CW = Math.ceil(W / c), CH = Math.ceil(Hh / c);
+    if (!this.tr || this.tr.length !== CW * CH) this.tr = new Float32Array(CW * CH);
+    const T = this.tr, G = new Int8Array(CW * CH).fill(-1), rects = [[], [], [], []];
+    let alive = false;
+    for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) {
+      const k = j * CW + i; T[k] *= 0.9; if (T[k] < 0.03) T[k] = 0;
+      if (!p.a) { if (T[k] > 0) { alive = true; { const L = Math.min(1, T[k] * 3.2); G[k] = L < 0.3 ? 0 : L < 0.58 ? 1 : L < 0.88 ? 2 : 3; } } continue; }
+      const dx = (i + 0.5) * c - p.x, dy = (j + 0.5) * c - p.y, d = Math.hypot(dx, dy) / c, an = Math.atan2(dy, dx);
+      const R = 4 * (0.55 + 0.9 * this.nz(Math.cos(an) * 1.3 + 40, Math.sin(an) * 1.3 + 40, t * 0.35)) + 1 * (this.nz(i / 2.5 + 11, j / 2.5 + 4, t * 0.3) - 0.5);
+      if (d >= R) { if (T[k] > 0) { alive = true; { const L = Math.min(1, T[k] * 3.2); G[k] = L < 0.3 ? 0 : L < 0.58 ? 1 : L < 0.88 ? 2 : 3; } } continue; }
+      const f = 1 - d / R, m = p.a * f * f * (3 - 2 * f) * 0.75 - 0.05;
+      if (m > T[k]) T[k] = m;
+      if (m <= 0) { if (T[k] > 0) { alive = true; { const L = Math.min(1, T[k] * 3.2); G[k] = L < 0.3 ? 0 : L < 0.58 ? 1 : L < 0.88 ? 2 : 3; } } continue; }
+      alive = true;
+      const n2 = this.nz(i / 2.6 + 90, j / 2.6 + 40, t * 0.3), L = Math.min(1, m * 3.2) * 0.75 + n2 * 0.25;
+      G[j * CW + i] = L < 0.3 ? 0 : L < 0.58 ? 1 : L < 0.88 ? 2 : 3;
+    }
+    for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) {
+      const v = G[j * CW + i]; if (v < 0) continue;
+      let nb = 0; for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) { if (!ox && !oy) continue; const X = i + ox, Y = j + oy; if (X >= 0 && Y >= 0 && X < CW && Y < CH && G[Y * CW + X] >= 0) nb++; }
+      if (nb >= 3) rects[v].push(i * c, j * c);
+    }
+    [this.pat, '#FEA1DF', '#FE7DD7', '#FF2CBD'].forEach((fill, b) => { const a = rects[b]; if (!a.length) return; ctx.fillStyle = fill; ctx.beginPath(); for (let q = 0; q < a.length; q += 2) ctx.rect(a[q], a[q + 1], c, c); ctx.fill(); });
+    if (p.a || alive) this.raf = requestAnimationFrame(this.pxDraw); else this.lt = 0;
+  };
+  componentDidMount() { document.title = 'About, Bar Mizrahi'; this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onR); }
+  renderVals() {
+    const wide = this.state.w >= 1024;
+    return {
+      pxRef: this.pxRef, pxMove: this.pxMove, pxLeave: this.pxLeave,
+      aboutCols: wide ? 'repeat(12, minmax(0, 1fr))' : 'minmax(0, 1fr)',
+      textCol: wide ? '1 / span 7' : 'auto', imgCol: wide ? '9 / span 4' : 'auto',
+      h1Break: wide ? 'block' : 'inline', imgOrder: wide ? 0 : -1, imgMax: wide ? 'none' : '400px', imgPos: wide ? 'sticky' : 'static',
+      btnProps: { style: { fontSize: 16, height: 48, padding: '0 24px', transition: 'background-color 400ms var(--ease-out), color 400ms var(--ease-out), border-color 400ms var(--ease-out)' } },
+      tagProps: { style: { fontSize: 14, height: 32, padding: '0 16px', background: 'var(--cherry-75)', border: 'none', boxShadow: 'none', color: 'var(--paper-900)' } },
+      skills: ['Web design', 'Design systems', 'Visual identity', 'Art direction', 'Typography', 'Typeface design', 'AI-assisted workflows'],
+      tools: ['Figma & Figma Make', 'Illustrator, Photoshop, InDesign', 'After Effects & Premiere Pro', 'Glyphs', 'Midjourney, Nano Banana, Firefly', 'Figma Weave, Magnific', 'Claude, ChatGPT, Gemini'],
+      headerLinks: [
+        { label: 'Work', href: '/#work' },
+        { label: 'About', href: '/about' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
