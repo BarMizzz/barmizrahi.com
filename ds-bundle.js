@@ -1539,7 +1539,9 @@ function PixelHero({
       dpr = 1,
       ps = 4,
       F = 100,
-      visible = true;
+      visible = true,
+      pSm = -1,
+      lastT = 0;
     const measure = () => {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = sticky.current.clientWidth;
@@ -1564,7 +1566,14 @@ function PixelHero({
       if (!visible) return;
       const t = still ? 0 : time / 1000;
       const sr = section.current.getBoundingClientRect();
-      const p = pxClamp(-sr.top / Math.max(1, sr.height - H)),
+      // iOS scrolls on the compositor and hands the page its scroll position in steps, so the raw progress jumps.
+      // Ease toward it (frame-rate independent) so the band glides instead of stepping.
+      const pT = pxClamp(-sr.top / Math.max(1, sr.height - H)),
+        dt = lastT ? Math.min(100, time - lastT) : 16.7;
+      lastT = time;
+      pSm = pSm < 0 || still ? pT : pSm + (pT - pSm) * (1 - Math.pow(0.78, dt / 16.7));
+      if (Math.abs(pT - pSm) < 0.0004) pSm = pT;
+      const p = pSm,
         e = pxEase(p);
       const mk = gap.current.firstChild, base = mk ? F * 0.9 : F * 0.6;
       const N = Math.min(7, Math.max(3, Math.round(base / 20)));
