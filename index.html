@@ -155,7 +155,7 @@ const PROJECTS = [
 ];
 const COVERS = ['assets/atera-hero-v3.png', 'assets/fait-hero.png', 'assets/peerup-hero-v4.png', 'assets/twig-hero.png', 'assets/mishala-hero.png?v=2'];
 const COVER_VID = [null, null, null, null, null];
-const COVER_LOCAL = ['assets/atera-hero-thumb.mp4', 'assets/fait-hero-thumb.mp4', 'assets/peerup-hero-thumb.mp4', null, null];
+const COVER_LOCAL = ['assets/atera-hero-thumb.mp4', 'assets/fait-hero-thumb.mp4', 'assets/peerup-thumb-hq.mp4', 'assets/twig-thumb-hq.mp4', 'assets/mishala-thumb-hq.mp4'];
 const LOCAL_VID_REF = el => { if (el && !el.dataset.io) { el.dataset.io = 1; el.muted = true; el.defaultMuted = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); new IntersectionObserver(([en]) => { if (en.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.25 }).observe(el); } };
 const S = '3 / 2', P = '4 / 5';
 const PLAY = [];

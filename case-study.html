@@ -361,9 +361,10 @@ const STUDIES = {
     ]
   }
 };
-const HERO_LOCAL = { atera: 'assets/atera-hero-thumb.mp4' };
-const LOCAL_VID_REF = el => { if (el && !el.dataset.io) { el.dataset.io = 1; el.muted = true; el.defaultMuted = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); new IntersectionObserver(([en]) => { if (en.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.25 }).observe(el); } };
-const NAV_THUMB = { atera: 'assets/atera-hero-thumb.mp4', fait: 'assets/fait-hero-thumb.mp4', peerup: 'assets/peerup-hero-thumb.mp4', twig: 'assets/twig-wordmark.gif', mishala: 'assets/mishala-curly-glyphs.gif' };
+const HERO_LOCAL = { atera: 'assets/atera-hero-thumb.mp4', twig: 'assets/twig-thumb-hq.mp4', peerup: 'assets/peerup-thumb-hq.mp4', mishala: 'assets/mishala-thumb-hq.mp4' };
+// The same <video> is reused when the project changes in place (editor's project switch), so a new src would sit paused on its first frame: play again once it loads if it's on screen.
+const LOCAL_VID_REF = el => { if (el && !el.dataset.io) { el.dataset.io = 1; el.muted = true; el.defaultMuted = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.addEventListener('loadeddata', () => { if (el._vis) el.play().catch(() => {}); }); new IntersectionObserver(([en]) => { el._vis = en.isIntersecting; if (en.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.25 }).observe(el); } };
+const NAV_THUMB = { atera: 'assets/atera-hero-thumb.mp4', fait: 'assets/fait-hero-thumb.mp4', peerup: 'assets/peerup-thumb-hq.mp4', twig: 'assets/twig-thumb-hq.mp4', mishala: 'assets/mishala-thumb-hq.mp4' };
 const ORDER = ['atera', 'fait', 'peerup', 'twig', 'mishala'];
 const BG = { paper: 'var(--paper-50)', ink: 'var(--paper-900)', wash: 'var(--cherry-50)' };
 const HEADER_BG = { paper: 'color-mix(in srgb, var(--paper-50) 92%, transparent)', ink: 'color-mix(in srgb, var(--paper-900) 92%, transparent)', wash: 'color-mix(in srgb, var(--cherry-50) 92%, transparent)' };
