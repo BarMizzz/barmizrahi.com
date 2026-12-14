@@ -90,7 +90,7 @@ article:has([data-wt]:hover) [data-cover],article:has([data-cover]:hover) [data-
 
     <section id="work" aria-labelledby="work-h" style="padding: var(--space-6) var(--pad-x) var(--section-y); scroll-margin-top: var(--header-h)">
       <h2 id="work-h" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0">Selected work</h2>
-      <div style="display: flex; flex-direction: column; gap: calc(var(--stack-y) + 16px)">
+      <div style="display: flex; flex-direction: column; gap: {{ workStack }}">
         <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
           <article id="{{ p.id }}" style="display: grid; grid-template-columns: var(--work-cols); gap: var(--work-gap) var(--space-7); align-items: start; scroll-margin-top: 80px">
             <div style="min-width: 0; max-width: var(--work-info-max); position: var(--work-info-position); top: calc(var(--header-h) + 32px); display: flex; flex-direction: column; gap: var(--work-info-gap)">
@@ -135,7 +135,7 @@ article:has([data-wt]:hover) [data-cover],article:has([data-cover]:hover) [data-
   <footer style="position: relative; z-index: 1; background: transparent; color: var(--paper-900); padding: var(--space-7) var(--pad-x) 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-8)">
     <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.PixelField" fade="top" reach="0.45" style="position: absolute; inset: 0; z-index: -1" hint-size="100%,100%"></x-import>
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-6)">
-      <nav aria-label="Elsewhere" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6)">
+      <nav aria-label="Elsewhere" style="display: flex; flex-direction: {{ footDir }}; flex-wrap: wrap; align-items: {{ footAlign }}; gap: {{ footGap }}">
         <a href="https://www.linkedin.com/in/bar-mizrahi-y2k/" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">LinkedIn</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">LinkedIn</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
         <a href="https://www.instagram.com/cherrytabasco/" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">Instagram</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">Instagram</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
         <a href="https://drive.google.com/file/d/19R_P5eci6k-1KlO7GD1Zp97raF2muJcm/view?usp=share_link" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">CV</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">CV</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
@@ -164,7 +164,16 @@ const SCATTER = [{ r: -4, x: 1.5, y: 1 }, { r: 3, x: -1, y: -1 }, { r: -2, x: 0.
 const U = 'clamp(0px, 1vw, 14px)';
 const NS_DS = 'BarMizrahiDesignSystem_f8cba7';
 const CTA_PROPS = { style: { fontSize: 18, height: 52, padding: '0 24px', transition: 'background-color var(--dur-3) var(--ease-out), color var(--dur-3) var(--ease-out), border-color var(--dur-3) var(--ease-out)' } };
-const HERO_PROPS = { eyebrow: 'Bar Mizrahi', name: ['Web', 'Brand'], mark: '&', handle: null, nameScale: 0.9, style: { marginTop: 'calc(-1 * var(--header-h))' } };
+const HERO_BASE = { eyebrow: 'Bar Mizrahi', name: ['Web', 'Brand'], mark: '&', handle: null, style: { marginTop: 'calc(-1 * var(--header-h))' } };
+// "Web & Brand" is about 5.3em wide with the pixel square fully open. It steps on the 8px grid at each breakpoint:
+// 56px under 390 (fits a 360 phone), 64px to 767, 112px at tablet portrait (768–1023), 144px at tablet landscape (1024–1439),
+// 184px on desktop (1440–1919), 240px on large screens (1920 up).
+const heroPropsFor = (() => { let lastW = null, last = null; return w => {
+  if (w === lastW) return last;
+  const fs = Math.min(320, Math.max(56, 0.14 * w));
+  const F = w < 390 ? 56 : w < 768 ? 64 : w < 1024 ? 112 : w < 1440 ? 144 : w < 1920 ? 184 : 240;
+  lastW = w; last = { ...HERO_BASE, nameScale: +(F / fs).toFixed(4) }; return last;
+}; })();
 const HERO_BG_PROPS = { style: { position: 'absolute', inset: 0 } };
 
 class Component extends DCLogic {
@@ -295,6 +304,9 @@ class Component extends DCLogic {
     const w = this.state.w, small = w < 1024;
     return {
       subBr: small ? 'inline' : 'none',
+      // Footer links: one column on phones (8px apart), a wrapping row from 768 up.
+      footDir: this.state.w < 768 ? 'column' : 'row', footAlign: this.state.w < 768 ? 'flex-start' : 'baseline', footGap: this.state.w < 768 ? '8px' : 'var(--space-2) var(--space-6)',
+      workStack: w < 768 ? '76px' : 'calc(var(--stack-y) + 16px)',
       scrollToWork: this.scrollToWork,
       secTop: w < 768 ? '8px' : '0',
       playTop: w < 768 ? '8px' : 'var(--space-7)',
@@ -306,7 +318,7 @@ class Component extends DCLogic {
       navCurrent: this.state.navCurrent || null,
       headerLinks: [{ label: 'Work', href: '#work' }, { label: 'About', href: '/about' }],
       fadeBtnProps: { style: { transition: 'background-color var(--dur-3) var(--ease-out), color var(--dur-3) var(--ease-out), border-color var(--dur-3) var(--ease-out)' } },
-      heroProps: HERO_PROPS, ctaProps: CTA_PROPS, heroReady: !!this.state.heroReady, heroWait: !this.state.heroReady,
+      heroProps: heroPropsFor(w), ctaProps: CTA_PROPS, heroReady: !!this.state.heroReady, heroWait: !this.state.heroReady,
       nameRef: this.nameRef,
       tileMove: this.tileMove,
       tileLeave: this.tileLeave,

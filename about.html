@@ -41,6 +41,37 @@ a:hover{color:inherit}
 <link rel="stylesheet" href="/vendor/iconoir-subset.css">
 </helmet>
 <div style="min-height: 100vh; overflow-x: clip; font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--paper-900); background: var(--paper-50); --pad-x: var(--page-x)">
+
+  <sc-if value="{{ showFrames }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--paper-200)">
+      <div role="toolbar" aria-label="Preview size" style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; background: var(--paper-50); border-bottom: 1px solid color-mix(in srgb, var(--paper-900) 10%, transparent)">
+        <div style="display: flex; flex-wrap: wrap; gap: 2px">
+          <sc-for list="{{ widthBtns }}" as="b" hint-placeholder-count="6">
+            <button type="button" onClick="{{ b.go }}" aria-pressed="{{ b.on }}" style="appearance: none; margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); background: {{ b.bg }}; color: {{ b.fg }}" style-hover="color: var(--paper-900)">{{ b.name }}<span style="opacity: 0.55">{{ b.num }}</span></button>
+          </sc-for>
+        </div>
+        <span aria-hidden="true" style="width: 1px; height: 16px; margin: 0 6px; background: color-mix(in srgb, var(--paper-900) 10%, transparent)"></span>
+        <div style="display: flex; flex-wrap: wrap; gap: 2px">
+          <sc-for list="{{ zoomBtns }}" as="b" hint-placeholder-count="5">
+            <button type="button" onClick="{{ b.go }}" aria-pressed="{{ b.on }}" style="appearance: none; margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); background: {{ b.bg }}; color: {{ b.fg }}" style-hover="color: var(--paper-900)">{{ b.name }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1; min-height: 0; overflow: auto; padding: 24px">
+      <div style="display: flex; gap: 32px; align-items: flex-start; width: max-content; margin: 0 auto">
+        <sc-for list="{{ frames }}" as="f" hint-placeholder-count="1">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: var(--font-mono); font-style: var(--font-mono-style); font-size: 12px; color: var(--text-muted)">{{ f.label }}</span>
+            <div style="width: {{ f.bw }}px; height: {{ f.bh }}px; overflow: hidden; border-radius: var(--radius-sm); background: var(--paper-50); box-shadow: var(--shadow-rest)">
+              <iframe src="{{ f.src }}" title="{{ f.label }}" style="width: {{ f.w }}px; height: {{ f.h }}px; border: 0; transform: scale({{ f.s }}); transform-origin: 0 0"></iframe>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </div>
+    </div>
+  </sc-if>
+
   <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.SiteHeader" current="About" links="{{ headerLinks }}" home-href="/" hint-size="100%,72px"></x-import>
 
   <main style="position: relative; z-index: 1; --fs-about: 16px; padding: var(--space-7) var(--pad-x) calc(var(--section-y) * 2)">
@@ -75,6 +106,7 @@ a:hover{color:inherit}
         <a href="https://fontimonim.co.il/bar-mizrahi/" target="_blank" rel="noopener" data-tl="ext" style="position: relative; display: inline-flex; align-items: baseline; gap: 8px; padding-bottom: 4px; color: var(--paper-900); text-decoration: none; font-size: 16px; line-height: 1.2; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px; transition: font-weight var(--dur-2) var(--ease-out)" style-hover="font-weight: var(--fw-hover); color: var(--paper-900)"><span>Read my Fontimonim interview (Hebrew)</span><span data-arrow="1" aria-hidden="true" style="display: inline-block; font-weight: var(--fw-regular); transition: transform var(--dur-2) var(--ease-out)">↗</span></a>
         </div>
       </div>
+      <sc-if value="{{ imgSide }}" hint-placeholder-val="{{ true }}">
       <div style="grid-column: {{ imgCol }}; order: {{ imgOrder }}; width: 100%; max-width: {{ imgMax }}; position: {{ imgPos }}; top: calc(var(--header-h) + var(--space-5))">
         <div onMouseMove="{{ pxMove }}" onMouseLeave="{{ pxLeave }}" style="position: relative; overflow: hidden; border-radius: var(--radius-sm); aspect-ratio: 4 / 5; background: var(--paper-100)">
           <img src="assets/bar-portrait.png" alt="Portrait of Bar Mizrahi" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
@@ -82,7 +114,17 @@ a:hover{color:inherit}
           <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--paper-100); pointer-events: none"></div>
         </div>
       </div>
+      </sc-if>
     </div>
+    <sc-if value="{{ imgStack }}" hint-placeholder-val="{{ false }}">
+      <div style="width: 100%; max-width: 400px">
+        <div onMouseMove="{{ pxMove }}" onMouseLeave="{{ pxLeave }}" style="position: relative; overflow: hidden; border-radius: var(--radius-sm); aspect-ratio: 4 / 5; background: var(--paper-100)">
+          <img src="assets/bar-portrait.png" alt="Portrait of Bar Mizrahi" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+          <canvas ref="{{ pxRef }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+          <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--paper-100); pointer-events: none"></div>
+        </div>
+      </div>
+    </sc-if>
         <div style="display: grid; grid-template-columns: repeat(var(--cols-2), minmax(0, 1fr)); gap: var(--space-6) var(--gutter); grid-column: 1 / -1">
           <div style="display: flex; flex-direction: column; gap: var(--space-3)">
             <h2 style="margin: 0; font-size: 16px; font-weight: var(--fw-regular); color: var(--text-label)">Skills</h2>
@@ -103,7 +145,7 @@ a:hover{color:inherit}
   <footer style="position: relative; z-index: 1; background: transparent; color: var(--paper-900); padding: var(--space-7) var(--pad-x) 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-8)">
     <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.PixelField" fade="top" reach="0.45" style="position: absolute; inset: 0; z-index: -1" hint-size="100%,100%"></x-import>
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-6)">
-      <nav aria-label="Elsewhere" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6)">
+      <nav aria-label="Elsewhere" style="display: flex; flex-direction: {{ footDir }}; flex-wrap: wrap; align-items: {{ footAlign }}; gap: {{ footGap }}">
         <a href="https://www.linkedin.com/in/bar-mizrahi-y2k/" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">LinkedIn</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">LinkedIn</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
         <a href="https://www.instagram.com/cherrytabasco/" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">Instagram</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">Instagram</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
         <a href="https://drive.google.com/file/d/19R_P5eci6k-1KlO7GD1Zp97raF2muJcm/view?usp=share_link" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">CV</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">CV</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
@@ -113,7 +155,7 @@ a:hover{color:inherit}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script>
+<script type="text/x-dc" data-dc-script data-props="{&quot;resolutionBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440 };
   pxRef = React.createRef();
@@ -173,9 +215,36 @@ class Component extends DCLogic {
   };
   componentDidMount() { document.title = 'About, Bar Mizrahi'; this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR); }
   componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onR); }
+  // Preview-only size switcher, same as the homepage's: off unless the editor's resolutionBar is on, never inside its own frames.
+  viewVals(extra) {
+    let inFrame = false, u = null;
+    try { u = new URL(window.location.href); inFrame = u.searchParams.get('frame') === '1'; } catch (e) {}
+    if (inFrame || !u || !(this.props.resolutionBar ?? false)) return { showFrames: false, frames: [] };
+    u.searchParams.set('frame', '1');
+    Object.entries(extra || {}).forEach(([k, val]) => u.searchParams.set(k, val));
+    if (!this._vb) { try { this._vb = JSON.parse(localStorage.getItem('bm-viewer-bar') || '{}'); } catch (e) { this._vb = {}; } }
+    const vw = this.state.vbW ?? this._vb.w ?? 1440, vz = this.state.vbZ ?? this._vb.z ?? 'fit';
+    const set = (k, val) => { const o = { w: vw, z: vz, [k]: val }; try { localStorage.setItem('bm-viewer-bar', JSON.stringify(o)); } catch (e) {} this._vb = o; this.setState({ vbW: o.w, vbZ: o.z }); };
+    const SIZES = [[390, 844, 'Mobile'], [768, 1024, 'Tablet portrait'], [1024, 768, 'Tablet landscape'], [1440, 900, 'Web'], [1920, 1080, 'Large']];
+    const list = vw === 'all' ? SIZES : SIZES.filter(s => s[0] === +vw);
+    const L = list.length ? list : [SIZES[3]];
+    const avail = (this.state.w || window.innerWidth) - 48 - 32 * (L.length - 1);
+    const fit = Math.min(1, avail / L.reduce((a, x) => a + x[0], 0));
+    const s = vw === 'all' || vz === 'fit' ? fit : +vz / 100;
+    const pb = on => ({ on: String(on), bg: on ? 'var(--paper-200)' : 'transparent', fg: on ? 'var(--paper-900)' : 'var(--text-muted)' });
+    const widthBtns = [...SIZES.map(([w, , name]) => ({ name, num: String(w), key: w })), { name: 'All', num: '', key: 'all' }]
+      .map(b => ({ ...b, ...pb(String(b.key) === String(vw)), go: () => set('w', b.key) }));
+    const zoomBtns = ['fit', 35, 50, 75, 100].map(z => ({ name: z === 'fit' ? 'Fit' : z + '%', ...pb(String(z) === String(vz)), go: () => set('z', z) }));
+    return { showFrames: true, widthBtns, zoomBtns, frames: L.map(([w, h, name]) => ({ w, h, s, bw: Math.round(w * s), bh: Math.round(h * s), label: w + ' × ' + h + ', ' + name, src: u.toString() })) };
+  }
   renderVals() {
     const wide = this.state.w >= 1024;
     return {
+      ...this.viewVals(),
+      // Footer links: one column on phones (8px apart), a wrapping row from 768 up.
+      footDir: this.state.w < 768 ? 'column' : 'row', footAlign: this.state.w < 768 ? 'flex-start' : 'baseline', footGap: this.state.w < 768 ? '8px' : 'var(--space-2) var(--space-6)',
+      // Below 1024 the portrait leaves the side column and sits between the text and Skills / Tools.
+      imgSide: wide, imgStack: !wide,
       pxRef: this.pxRef, pxMove: this.pxMove, pxLeave: this.pxLeave,
       aboutCols: wide ? 'repeat(12, minmax(0, 1fr))' : 'minmax(0, 1fr)',
       textCol: wide ? '1 / span 7' : 'auto', imgCol: wide ? '9 / span 4' : 'auto',

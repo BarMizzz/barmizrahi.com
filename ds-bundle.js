@@ -152,6 +152,7 @@ function Button({
       whiteSpace: 'nowrap',
       cursor: disabled ? 'not-allowed' : 'pointer',
       opacity: disabled ? 0.4 : 1,
+      WebkitTapHighlightColor: 'transparent', // iOS/Android paint a dark translucent box over a tapped link; the button's own colours are the feedback
       outline: f ? 'var(--focus-width) solid var(--focus-ring)' : undefined,
       outlineOffset: f ? 'var(--focus-offset)' : undefined,
       transition: 'background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out)',
@@ -1516,7 +1517,10 @@ function PixelHero({
     sticky = React.useRef(null),
     canvas = React.useRef(null),
     h1 = React.useRef(null),
-    gap = React.useRef(null);
+    gap = React.useRef(null),
+    measureRef = React.useRef(null);
+  // nameScale can change the name's size without the hero resizing: measure again then, after the new size is in the DOM.
+  React.useEffect(() => { if (measureRef.current) measureRef.current(); }, [nameScale]);
   React.useEffect(() => {
     const cv = canvas.current,
       ctx = cv.getContext('2d');
@@ -1603,16 +1607,14 @@ function PixelHero({
         }
         const c = pxMaskCache, mr = mk.getBoundingClientRect(), bl = mk.lastChild.getBoundingClientRect().top;
         const gx = mr.left - hr.left, gy = bl - hr.top;
-        // Square: vertically on the mark's text box; horizontally midway between the ink of the two words, so both gaps match, with the glyph's ink moved to the square's centre.
-        if (!pxMaskCache.words || pxMaskCache.words.k !== gap.current.previousSibling.textContent + gap.current.nextSibling.textContent) {
-          const mc = document.createElement('canvas').getContext('2d'); mc.font = font;
-          const a = mc.measureText(gap.current.previousSibling.textContent), z = mc.measureText(gap.current.nextSibling.textContent);
-          pxMaskCache.words = { k: gap.current.previousSibling.textContent + gap.current.nextSibling.textContent, aR: a.actualBoundingBoxRight, zL: z.actualBoundingBoxLeft };
-        }
+        // Square: vertically on the mark's text box; horizontally midway between the two words, so both gaps match, with the glyph's ink moved to the square's centre.
+        // The words' DOM boxes are used, not canvas measureText: canvas can't apply Fraunces' opsz/SOFT axes and overstated the ink of "Web" by up to 0.3em, pushing the mark toward "Brand".
+        // In Fraunces Italic at these axes the ink of the last letter overhangs its box by ~0.01em and the first letter's ink starts at its box, so the box edges are the ink edges.
         const wr = gap.current.previousSibling.getBoundingClientRect(), br = gap.current.nextSibling.getBoundingClientRect();
-        const mid = ((wr.left + pxMaskCache.words.aR) + (br.left - pxMaskCache.words.zL)) / 2;
-        // Canvas can't apply Fraunces' opsz/SOFT axes, so the glyph's ink centre is taken from the rendered box: it sits about 0.047em right of the box centre.
-        const sh = pxShift.get(mk) || 0, shift = mid - (mr.left - sh + mr.width / 2 + F * 0.047);
+        // The face slants 16°: measured along the slant, the left gap reads about 0.046em tighter than the right, so the centre moves 0.023em right.
+        const mid = ((wr.right + F * 0.01) + br.left) / 2 + F * 0.023;
+        // The glyph's ink centre sits about 0.04em right of its box centre (measured on the rendered face).
+        const sh = pxShift.get(mk) || 0, shift = mid - (mr.left - sh + mr.width / 2 + F * 0.04);
         if (Math.abs(shift - sh) > 0.25) { mk.style.transform = 'translateX(' + shift + 'px)'; pxShift.set(mk, shift); }
         x0 = Math.round(((mid - hr.left) * dpr - tile / 2) / ps) * ps;
         y0 = Math.round((((mr.top + mr.bottom) / 2 - hr.top) * dpr - tile / 2) / ps) * ps;
@@ -1745,6 +1747,7 @@ function PixelHero({
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(sticky.current);
+    measureRef.current = measure;
     const io = new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
     });
