@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case Study, Bar Mizrahi</title>
 <meta name="description" content="Web &amp; brand designer. An AI-driven designer, crafting identities, websites and campaigns from first sketch to full system.">
 <link rel="canonical" href="https://barmizrahi.com/case-study">
@@ -33,7 +33,7 @@
 <title>{{ docTitle }}</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=302d2e1da3">
 <link rel="stylesheet" href="/styles.css?v=d296dede54">
-<script src="/ds-bundle.js?v=a1482e2d47"></script>
+<script src="/ds-bundle.js?v=02f364850d"></script>
 <script src="/safari-video.js?v=0222e51cec"></script>
 <style>
 html{scroll-behavior:smooth}
@@ -200,7 +200,7 @@ a:hover{color:inherit}
 
   <x-import component="Lightbox" from="/Lightbox.js?v=ba9b52f302" items="{{ zoomItems }}" index="{{ zoom }}" on-close="{{ closeZoom }}" get-origin="{{ zoomEl }}" hint-size="0,0"></x-import>
 
-  <footer style="position: relative; z-index: 1; background: transparent; color: var(--paper-900); padding: var(--space-7) var(--pad-x) 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-8)">
+  <footer style="position: relative; z-index: 1; background: transparent; color: var(--paper-900); padding: var(--space-7) var(--pad-x) calc(var(--space-7) + env(safe-area-inset-bottom, 0px)); overflow: hidden; display: flex; flex-direction: column; gap: var(--space-8)">
     <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.PixelField" fade="top" reach="0.45" style="position: absolute; inset: 0; z-index: -1" hint-size="100%,100%"></x-import>
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-6)">
       <nav aria-label="Elsewhere" style="display: flex; flex-direction: {{ footDir }}; flex-wrap: wrap; align-items: {{ footAlign }}; gap: {{ footGap }}">
@@ -209,7 +209,7 @@ a:hover{color:inherit}
         <a href="https://drive.google.com/file/d/19R_P5eci6k-1KlO7GD1Zp97raF2muJcm/view?usp=share_link" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">CV</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">CV</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
       </nav>
     </div>
-    <div aria-hidden="true" style="font-family: var(--font-name); font-style: var(--name-style); font-variation-settings: 'wght' var(--name-wght), var(--name-axes); font-size: 16.6vw; line-height: 0.72; letter-spacing: -0.01em; margin-bottom: -0.06em; white-space: nowrap; user-select: none">L<span style="margin-left: 0.04em">e</span>t<span style="margin-left: -0.01em">’</span><span style="margin-left: -0.09em">s</span><span style="display: inline-block; width: 0.3em"></span>talk<span style="margin-left: 0.02em">!</span></div>
+    <div aria-hidden="true" style="font-family: var(--font-name); font-style: var(--name-style); font-variation-settings: 'wght' var(--name-wght), var(--name-axes); font-size: {{ footName }}; line-height: 0.72; letter-spacing: -0.01em; margin-bottom: 0; white-space: nowrap; user-select: none">L<span style="margin-left: 0.04em">e</span>t<span style="margin-left: -0.01em">’</span><span style="margin-left: -0.09em">s</span><span style="display: inline-block; width: 0.3em"></span>talk<span style="margin-left: 0.02em">!</span></div>
   </footer>
 </div>
 </x-dc>
@@ -491,6 +491,8 @@ class Component extends DCLogic {
     if (!byPart && !groups[1].part) { groups[0].items = groups[0].items.concat(groups[1].items); groups.splice(1, 1); }
     return {
       // Footer links: one column on phones (8px apart), a wrapping row from 768 up.
+      // "Let's talk!" sits whole above 64px of space (plus the phone's bottom safe area, so Safari's toolbar never covers it); bigger on phones.
+      footName: this.state.w < 768 ? '22vw' : '16.6vw',
       footDir: this.state.w < 768 ? 'column' : 'row', footAlign: this.state.w < 768 ? 'flex-start' : 'baseline', footGap: this.state.w < 768 ? '8px' : 'var(--space-2) var(--space-6)',
       ...this.viewVals({ p: k }),
       docTitle: (typeof document !== 'undefined' && (document.title = S.title + ', Bar Mizrahi'), S.title + ', Bar Mizrahi'),

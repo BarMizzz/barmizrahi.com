@@ -1344,6 +1344,7 @@ function PixelField({
         const b = el.getBoundingClientRect();
         return [(b.left - cr.left) * dpr - pad, (b.top - cr.top) * dpr - pad, (b.right - cr.left) * dpr + pad, (b.bottom - cr.top) * dpr + pad];
       });
+      const hardKeep = avoid.length && cr.width < 768, km = 8 * dpr;
       const push = (x, y, nz) => {
         let best = 0;
         for (const a of avoid) {
@@ -1374,7 +1375,12 @@ function PixelField({
           const R = 6 * (0.55 + 0.9 * pfNoise(Math.cos(an) * 1.3 + 40, Math.sin(an) * 1.3 + 40, t * 0.35)) + 1.5 * (pfNoise(i / 2.5 + 11, j / 2.5 + 4, t * 0.3) - 0.5);
           if (d < R) { const f = 1 - d / R; boost = ptr.a * f * f * (3 - 2 * f); m += boost * 0.75; }
         }
+        // fade top: the bottom edge is never bare. The last two rows always carry cells and the third gets a jagged, noisy fill,
+        // so the band always meets the bottom of the page (behind Safari's toolbar on iPhone) instead of breaking off above it.
+        if (top) { const fb = CH - 1 - j; if (fb < 2) m = Math.max(m, 0.1 - fb * 0.03); else if (fb === 2 && n > 0.45) m = Math.max(m, 0.05); }
         if (m <= 0 || (!boost && r > r1 + 0.6 * (n - 0.5))) continue;
+        // Phones (field under 768px): no cell at all within 8px of a keep-out (the footer links), not even the light checker step.
+        if (hardKeep) { const x = i * c, y = j * c; let hit = false; for (const k of avoid) if (x < k[2] + km && x + c > k[0] - km && y < k[3] + km && y + c > k[1] - km) { hit = true; break; } if (hit) continue; }
         const n2 = pfClamp((pfNoise(i / 2.6 + 90, j / 2.6 + 40, t * 0.3) - 0.5) * 2.2 + 0.5);
         const L = pfMix(pfClamp(m * 3.2), n2, 0.25);
         const key = mono ? 0 : Math.round(pfClamp(Math.pow(pfClamp((r - r0) / Math.max(0.05, 1 - r0)), 0.7) + (pfNoise(i / 22 + 9, j / 22 + 3, t * 0.07) - 0.5) * 0.3) * (NK - 1));
@@ -1668,6 +1674,19 @@ function PixelHero({
         }
         return best;
       };
+      // Phones and tablets (hero under 1024px): at the very top of the page the band must not touch any text. The title spans almost the
+      // whole width there, so the band's noisy edge would run into it. Every text block (eyebrow, the two words, subtitle, button, the
+      // header's nav pill) gets a hard clear zone 8px out, with no cells at all. Over the first 8% of the scroll the cells drift back in,
+      // so from there on the band behaves as before. Desktop keeps its layout: the band never reaches the text at that width.
+      const quiet = hr.width < 1024 ? 1 - pxClamp(p / 0.08) : 0;
+      let keep = null;
+      if (quiet > 0) {
+        const col = h1.current.parentElement, km = 8 * dpr, els = [];
+        Array.from(h1.current.children).forEach(c => { if (c.contains(gap.current)) els.push(gap.current.previousSibling, gap.current.nextSibling); else els.push(c); });
+        Array.from(col.children).forEach(c => { if (c !== h1.current) els.push(c); });
+        const pill = document.querySelector('header > div'); if (pill) els.push(pill);
+        keep = els.filter(Boolean).map(el => { const b = el.getBoundingClientRect(); return [(b.left - hr.left) * dpr - km, (b.top - hr.top) * dpr - km, (b.right - hr.left) * dpr + km, (b.bottom - hr.top) * dpr + km]; }).filter(k => k[2] > k[0] && k[3] > k[1]);
+      }
       const cc = cell / dpr,
         GW = iMax - iMin,
         GH = jMax - jMin,
@@ -1697,6 +1716,13 @@ function PixelHero({
           if (m <= 0 || r > r1 + 0.6 * A * (n - 0.5)) continue;
           L = pxMix(pxClamp(m * 3.2), n2, 0.25 + 0.75 * e);
           if (!mono) key = Math.round(pxClamp(Math.pow(pxClamp((r - r0) / Math.max(0.05, 1 - r0)), 0.7) + (pxNoise(u / 370 + 9, v / 370 + 3, t * 0.07) - 0.5) * 0.3) * (1 - e * 0.7) * (NK - 1));
+        }
+        if (keep && !(dx === 0 && dy === 0) && pxHash(i, j, 11) < quiet) {
+          const inKeep = (cx, cy) => { for (const k of keep) if (cx < k[2] && cx + cell > k[0] && cy < k[3] && cy + cell > k[1]) return true; return false; };
+          const cx = x0 + i * cell, cy = y0 + j * cell;
+          // A cell cut off by the screen edge goes with the full cell beside it: if that one is cleared, no thin sliver is left on its own.
+          const ex = cx < 0 ? cell : cx + cell > cv.width ? -cell : 0, ey = cy < 0 ? cell : cy + cell > cv.height ? -cell : 0;
+          if (inKeep(cx, cy) || (ex && inKeep(cx + ex, cy)) || (ey && inKeep(cx, cy + ey))) continue;
         }
         let tone = L < 0.3 ? 0 : L < 0.58 ? 1 : L < 0.88 ? 2 : 3;
         // under text: a patchy mix of empty cells and the light checker step; around it solid tones step down through a soft, noisy margin
@@ -1774,7 +1800,8 @@ function PixelHero({
     style: {
       position: 'sticky',
       top: 0,
-      height: '100svh',
+      // Full (large) viewport height: on iPhone Safari the pixels then run behind the floating bottom toolbar instead of stopping above it.
+      height: '100lvh',
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("canvas", {

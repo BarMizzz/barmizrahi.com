@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About, Bar Mizrahi</title>
 <meta name="description" content="Web &amp; brand designer. An AI-driven designer, crafting identities, websites and campaigns from first sketch to full system.">
 <link rel="canonical" href="https://barmizrahi.com/about">
@@ -33,7 +33,7 @@
 <title>About, Bar Mizrahi</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=302d2e1da3">
 <link rel="stylesheet" href="/styles.css?v=d296dede54">
-<script src="/ds-bundle.js?v=a1482e2d47"></script>
+<script src="/ds-bundle.js?v=02f364850d"></script>
 <style>
 a:hover{color:inherit}
 [data-tl]:hover [data-arrow],[data-tl]:focus-visible [data-arrow]{transform:translate(var(--hover-nudge),calc(var(--hover-nudge) * -1))}
@@ -74,11 +74,20 @@ a:hover{color:inherit}
 
   <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.SiteHeader" current="About" links="{{ headerLinks }}" home-href="/" hint-size="100%,72px"></x-import>
 
-  <main style="position: relative; z-index: 1; --fs-about: 16px; padding: var(--space-7) var(--pad-x) calc(var(--section-y) * 2)">
+  <main style="position: relative; z-index: 1; --fs-about: 16px; padding: {{ mainTop }} var(--pad-x) calc(var(--section-y) * 2)">
     <section aria-labelledby="about-h" style="display: flex; flex-direction: column; gap: var(--space-6)">
     <div style="display: grid; grid-template-columns: {{ aboutCols }}; gap: var(--space-6) var(--gutter); align-items: start">
       <div style="grid-column: {{ textCol }}; display: flex; flex-direction: column; gap: var(--space-6); min-width: 0">
         <h1 id="about-h" style="margin: 0; font-family: var(--font-head); font-weight: var(--fw-hover); font-size: var(--fs-title-lg); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance">I’m Bar Mizrahi,<span style="display: {{ h1Break }}"></span> a web and brand designer based in Tel Aviv.</h1>
+        <sc-if value="{{ imgStack }}" hint-placeholder-val="{{ false }}">
+          <div style="width: 160px">
+            <div onMouseMove="{{ pxMove }}" onMouseLeave="{{ pxLeave }}" style="position: relative; overflow: hidden; border-radius: var(--radius-sm); aspect-ratio: 4 / 5; background: var(--paper-100)">
+              <img src="assets/bar-portrait.png" alt="Portrait of Bar Mizrahi" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+              <canvas ref="{{ pxRef }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+              <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--paper-100); pointer-events: none"></div>
+            </div>
+          </div>
+        </sc-if>
         <div style="display: flex; flex-direction: column; gap: var(--space-5); max-width: 640px">
           <p style="margin: 0; font-size: var(--fs-about); line-height: var(--lh-paragraph); color: var(--text-paragraph); text-wrap: pretty">I design visual identities and the websites and campaigns that grow out of them. I&nbsp;love&nbsp;giving an idea a visual world of its own, then figuring out how it moves on screen, what&nbsp;it&nbsp;looks like in print, and which details make it feel like the same brand everywhere.</p>
           <p style="margin: 0; font-size: var(--fs-about); line-height: var(--lh-paragraph); color: var(--text-paragraph); text-wrap: pretty">Most recently, I was a web designer on Atera’s brand team. I art-directed AI imagery for the homepage and built the components behind the site. I also designed the campaign film and defined the campaign’s visual language. In my independent work, I&nbsp;designed <a href="https://fontimonim.co.il/font/mishala/" target="_blank" rel="noopener" style="color: var(--paper-900); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: font-weight var(--dur-2) var(--ease-out)" style-hover="font-weight: var(--fw-hover); color: var(--paper-900)">Mishala</a>, a Hebrew typeface based on a 1937 newspaper logo, now available in Fontimonim.</p>
@@ -116,15 +125,6 @@ a:hover{color:inherit}
       </div>
       </sc-if>
     </div>
-    <sc-if value="{{ imgStack }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 100%; max-width: 400px">
-        <div onMouseMove="{{ pxMove }}" onMouseLeave="{{ pxLeave }}" style="position: relative; overflow: hidden; border-radius: var(--radius-sm); aspect-ratio: 4 / 5; background: var(--paper-100)">
-          <img src="assets/bar-portrait.png" alt="Portrait of Bar Mizrahi" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
-          <canvas ref="{{ pxRef }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
-          <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--paper-100); pointer-events: none"></div>
-        </div>
-      </div>
-    </sc-if>
         <div style="display: grid; grid-template-columns: repeat(var(--cols-2), minmax(0, 1fr)); gap: var(--space-6) var(--gutter); grid-column: 1 / -1">
           <div style="display: flex; flex-direction: column; gap: var(--space-3)">
             <h2 style="margin: 0; font-size: 16px; font-weight: var(--fw-regular); color: var(--text-label)">Skills</h2>
@@ -142,7 +142,7 @@ a:hover{color:inherit}
     </section>
   </main>
 
-  <footer style="position: relative; z-index: 1; background: transparent; color: var(--paper-900); padding: var(--space-7) var(--pad-x) 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-8)">
+  <footer style="position: relative; z-index: 1; background: transparent; color: var(--paper-900); padding: var(--space-7) var(--pad-x) calc(var(--space-7) + env(safe-area-inset-bottom, 0px)); overflow: hidden; display: flex; flex-direction: column; gap: var(--space-8)">
     <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.PixelField" fade="top" reach="0.45" style="position: absolute; inset: 0; z-index: -1" hint-size="100%,100%"></x-import>
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-6)">
       <nav aria-label="Elsewhere" style="display: flex; flex-direction: {{ footDir }}; flex-wrap: wrap; align-items: {{ footAlign }}; gap: {{ footGap }}">
@@ -151,7 +151,7 @@ a:hover{color:inherit}
         <a href="https://drive.google.com/file/d/19R_P5eci6k-1KlO7GD1Zp97raF2muJcm/view?usp=share_link" target="_blank" rel="noopener" data-pixel-avoid="" style="display: inline-flex; align-items: baseline; gap: 8px; color: var(--paper-900); text-decoration: none; font-family: var(--font-head); font-size: var(--fs-title-lg); line-height: 1.2; font-weight: var(--fw-title); transition: font-weight var(--dur-2) var(--ease-out)" style-hover="--h: 1; font-weight: var(--fw-hover); color: var(--paper-900)"><span style="display: inline-grid"><span style="grid-area: 1 / 1">CV</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-weight: var(--fw-hover)">CV</span></span><span aria-hidden="true" style="display: inline-block; transform: translate(calc(var(--h, 0) * 4px), calc(var(--h, 0) * -4px)); transition: transform var(--dur-2) var(--ease-out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 0.8em; height: 0.8em; stroke-width: calc(2.5 + var(--h, 0) * 1.25); transition: stroke-width var(--dur-2) var(--ease-out)"><path d="M4 20L20 4M7 4h13v13"></path></svg></span></a>
       </nav>
     </div>
-    <div aria-hidden="true" style="font-family: var(--font-name); font-style: var(--name-style); font-variation-settings: 'wght' var(--name-wght), var(--name-axes); font-size: 16.6vw; line-height: 0.72; letter-spacing: -0.01em; margin-bottom: -0.06em; white-space: nowrap; user-select: none">L<span style="margin-left: 0.04em">e</span>t<span style="margin-left: -0.01em">’</span><span style="margin-left: -0.09em">s</span><span style="display: inline-block; width: 0.3em"></span>talk<span style="margin-left: 0.02em">!</span></div>
+    <div aria-hidden="true" style="font-family: var(--font-name); font-style: var(--name-style); font-variation-settings: 'wght' var(--name-wght), var(--name-axes); font-size: {{ footName }}; line-height: 0.72; letter-spacing: -0.01em; margin-bottom: 0; white-space: nowrap; user-select: none">L<span style="margin-left: 0.04em">e</span>t<span style="margin-left: -0.01em">’</span><span style="margin-left: -0.09em">s</span><span style="display: inline-block; width: 0.3em"></span>talk<span style="margin-left: 0.02em">!</span></div>
   </footer>
 </div>
 </x-dc>
@@ -219,7 +219,9 @@ class Component extends DCLogic {
   viewVals(extra) {
     let inFrame = false, u = null;
     try { u = new URL(window.location.href); inFrame = u.searchParams.get('frame') === '1'; } catch (e) {}
-    if (inFrame || !u || !(this.props.resolutionBar ?? false)) return { showFrames: false, frames: [] };
+    // Only inside Claude's preview (or a local server): on barmizrahi.com the bar never shows, whatever resolutionBar is saved as.
+    const inClaude = !!u && /(^|\.)claudeusercontent\.com$|^localhost$|^127\.0\.0\.1$/.test(u.hostname);
+    if (inFrame || !u || !inClaude || !(this.props.resolutionBar ?? false)) return { showFrames: false, frames: [] };
     u.searchParams.set('frame', '1');
     Object.entries(extra || {}).forEach(([k, val]) => u.searchParams.set(k, val));
     if (!this._vb) { try { this._vb = JSON.parse(localStorage.getItem('bm-viewer-bar') || '{}'); } catch (e) { this._vb = {}; } }
@@ -242,8 +244,12 @@ class Component extends DCLogic {
     return {
       ...this.viewVals(),
       // Footer links: one column on phones (8px apart), a wrapping row from 768 up.
+      // "Let's talk!" sits whole above 64px of space (plus the phone's bottom safe area, so Safari's toolbar never covers it); bigger on phones.
+      footName: this.state.w < 768 ? '22vw' : '16.6vw',
       footDir: this.state.w < 768 ? 'column' : 'row', footAlign: this.state.w < 768 ? 'flex-start' : 'baseline', footGap: this.state.w < 768 ? '8px' : 'var(--space-2) var(--space-6)',
-      // Below 1024 the portrait leaves the side column and sits between the text and Skills / Tools.
+      // Phones: 32px above the H1 instead of 64px, so it sits closer to the nav.
+      mainTop: this.state.w < 768 ? 'var(--space-5)' : 'var(--space-7)',
+      // Below 1024 the portrait leaves the side column and sits small (160px) right under the H1.
       imgSide: wide, imgStack: !wide,
       pxRef: this.pxRef, pxMove: this.pxMove, pxLeave: this.pxLeave,
       aboutCols: wide ? 'repeat(12, minmax(0, 1fr))' : 'minmax(0, 1fr)',
