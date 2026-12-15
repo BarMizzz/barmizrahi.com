@@ -1477,6 +1477,7 @@ const pxEase = t => {
   return t * t * (3 - 2 * t);
 };
 const pxMix = (a, b, t) => a + (b - a) * t;
+const PX_SPILL = 160;
 function pxHash(x, y, z) {
   let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683);
   h = Math.imul(h ^ h >>> 13, 1274126177);
@@ -1557,7 +1558,8 @@ function PixelHero({
       W = sticky.current.clientWidth;
       H = sticky.current.clientHeight;
       cv.width = Math.round(W * dpr);
-      cv.height = Math.round(H * dpr);
+      // The canvas runs PX_SPILL px past the sticky frame's bottom (see the canvas style), into the strip behind Safari's floating toolbar.
+      cv.height = Math.round((H + PX_SPILL) * dpr);
       F = parseFloat(getComputedStyle(h1.current).fontSize);
       const q = Math.max(1, Math.round(dpr)) * 2;
       ps = q * 2;
@@ -1647,9 +1649,13 @@ function PixelHero({
       const iMin = Math.floor(-x0 / cell),
         iMax = Math.ceil((cv.width - x0) / cell),
         jMin = Math.floor(-y0 / cell),
-        jMax = Math.ceil((cv.height - y0) / cell);
+        jMax = Math.ceil((cv.height - y0) / cell),
+        jMaxV = Math.ceil((H * dpr - y0) / cell);
+      // The band is sized to the frame (one screen), not the canvas: the spill rows below just continue it outward, as if the screen were taller.
+      // Nothing is drawn past the bottom of the hero section, so the spill never covers what follows it.
       const mx = Math.max(1, -iMin, iMax - N),
-        my = Math.max(1, -jMin, jMax - N);
+        my = Math.max(1, -jMin, jMaxV - N),
+        yLim = (sr.bottom - hr.top) * dpr;
       const A = 1 - e,
         r0 = 0.95 * A - 0.08 * e,
         r1 = r0 + 0.6 * A + 0.08 * e;
@@ -1693,6 +1699,7 @@ function PixelHero({
         G = new Int16Array(GW * GH).fill(-1),
         GK = new Int8Array(GW * GH);
       for (let j = jMin; j < jMax; j++) for (let i = iMin; i < iMax; i++) {
+        if (y0 + (j + 1) * cell > yLim) continue;
         let dx = i < 0 ? -i : i >= N ? i - N + 1 : 0,
           dy = j < 0 ? -j : j >= N ? j - N + 1 : 0;
         if (gm && gJ1 >= 0) {
@@ -1802,16 +1809,20 @@ function PixelHero({
       top: 0,
       // Full (large) viewport height: on iPhone Safari the pixels then run behind the floating bottom toolbar instead of stopping above it.
       height: '100lvh',
-      overflow: 'hidden'
+      // Clip sideways only: the canvas spills below the frame into the area behind Safari's bottom toolbar.
+      overflowX: 'clip',
+      overflowY: 'visible'
     }
   }, /*#__PURE__*/React.createElement("canvas", {
     ref: canvas,
     "aria-hidden": "true",
     style: {
       position: 'absolute',
-      inset: 0,
+      top: 0,
+      left: 0,
       width: '100%',
-      height: '100%'
+      height: 'calc(100% + ' + PX_SPILL + 'px)',
+      pointerEvents: 'none'
     }
   }), /*#__PURE__*/React.createElement("div", {
     style: {
