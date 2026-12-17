@@ -10,6 +10,7 @@
     return cache[url];
   }
   function swap(v) {
+    if (window.__lowPower) return; // Low Power Mode: the WebP covers show instead, so don't download whole MP4s (see low-power.js)
     var s = v.getAttribute('src');
     if (!s || /^(blob|data):/.test(s) || v.__svFor === s) return;
     v.__svFor = s;

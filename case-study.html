@@ -33,8 +33,9 @@
 <title>{{ docTitle }}</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=302d2e1da3">
 <link rel="stylesheet" href="/styles.css?v=d296dede54">
+<script src="/low-power.js?v=8810d1891e"></script>
 <script src="/ds-bundle.js?v=12704ff12b"></script>
-<script src="/safari-video.js?v=0222e51cec"></script>
+<script src="/safari-video.js?v=04684e0ba9"></script>
 <style>
 html{scroll-behavior:smooth}
 a:hover{color:inherit}
@@ -274,16 +275,16 @@ const STUDIES = {
         C('Design for Film', 'Suggestion vs. execution', 'We drew on two palettes familiar from AI products. Purple gives both sides of the story a shared backdrop. For the fictional assistant, we chose blue-green tones to make it feel like a tool viewers might already know. I used mint to highlight its avatar and controls, while Atera\'s signature pink identifies Robin. When Robin closes the ticket, that pink fills the frame as a gradient.'),
         C(null, 'Framing the chat', 'I co-designed the wireframes for both chats. The fictional assistant uses emojis and friendly yet unhelpful prompts like “Have you tried restarting your computer?” For Robin, I designed the on-screen chat around the sequence of actions the viewer needs to follow. I kept the interface close to the actual product and showed the fix before the confirmation, so even with the sound off, viewers can tell what “The change has been applied” refers to.')
       ], visuals: [
-        { at: 0, layout: 'full', items: [{ ...V('Sarah and Ashley', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-sarah-ashley.mp4' }] },
-        { at: 0, layout: 'full', items: [{ ...V('Both laptops freeze', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-laptops-freezing.mp4' }] },
-        { at: 0, layout: 'full', items: [{ ...V('AI hype versus Autonomous IT', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-comparison.mp4' }] },
+        { at: 0, layout: 'full', items: [{ ...V('Sarah and Ashley', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-sarah-ashley-clean.mp4' }] },
+        { at: 0, layout: 'full', items: [{ ...V('Both laptops freeze', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-laptops-freezing-clean.mp4' }] },
+        { at: 0, layout: 'full', items: [{ ...V('AI hype versus Autonomous IT', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-comparison-clean.mp4' }] },
         { at: 0, layout: 'pair', items: [V('Fictional assistant styleframe', '', '16 / 9', 'assets/fait-ai-hype.png'), V('Robin styleframe', '', '16 / 9', 'assets/fait-autonomous-ai.png')] },
-        { at: 0, layout: 'pair', items: [{ ...V('Sarah discussing Q4 plans', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-07-q4.mp4' }, { ...V('Ashley, number 44 in the queue', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-08-queue.mp4' }] },
+        { at: 0, layout: 'pair', items: [{ ...V('Sarah discussing Q4 plans', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-07-q4-clean.mp4' }, { ...V('Ashley, number 44 in the queue', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-08-queue-clean.mp4' }] },
         { at: 1, layout: 'full', items: [V('Robin home screen', '', '16 / 9', 'assets/fait-sarah-robin.png')] },
-        { at: 1, layout: 'pair', items: [{ ...V('Ashley’s tool suggests a restart', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-try-restarting.mp4' }, { ...V('Robin checks the endpoint', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-01-endpoint.mp4' }] },
-        { at: 1, layout: 'pair', items: [{ ...V('Suggestions versus checks', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-02-ideas.mp4' }, { ...V('Robin identifies the root cause', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-03-root-cause.mp4' }] },
-        { at: 1, layout: 'pair', items: [{ ...V('Ashley’s ticket is escalated', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-06-escalated.mp4' }, { ...V('Robin optimizes the device', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-04-optimized.mp4' }] },
-        { at: 1, layout: 'full', items: [{ ...V('Incident resolved', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-05-resolved.mp4' }] }
+        { at: 1, layout: 'pair', items: [{ ...V('Ashley’s tool suggests a restart', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-try-restarting-clean.mp4' }, { ...V('Robin checks the endpoint', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-01-endpoint-clean.mp4' }] },
+        { at: 1, layout: 'pair', items: [{ ...V('Suggestions versus checks', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-02-ideas-clean.mp4' }, { ...V('Robin identifies the root cause', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-03-root-cause-clean.mp4' }] },
+        { at: 1, layout: 'pair', items: [{ ...V('Ashley’s ticket is escalated', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-06-escalated-clean.mp4' }, { ...V('Robin optimizes the device', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-04-optimized-clean.mp4' }] },
+        { at: 1, layout: 'full', items: [{ ...V('Incident resolved', '', '16 / 9', null), ratio: '16 / 9', video: 'assets/fait-v-05-resolved-clean.mp4' }] }
       ] }
     ]
   },
@@ -410,7 +411,7 @@ class Component extends DCLogic {
     document.title = STUDIES[this.key()].title + ', Bar Mizrahi';
     if (!location.hash) { const html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); html.style.scrollBehavior = prev; }
     this.vidIO = new IntersectionObserver(es => es.forEach(en => { const v = en.target, id = v.dataset.vid; if (en.isIntersecting) { if (!(this.state.vPaused || {})[id] && !this.userPaused?.[id]) { if (['fait', 'atera'].includes(this.key()) && v.paused && v.muted && !(v.duration > 60)) { try { v.currentTime = 0; } catch (e) {} } v.play().catch(() => {}); } } else if (!v.paused) v.pause(); }), { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
-    this.blobify = v => { if (v.__blob) return; v.__blob = 1; const src = (v.getAttribute('src') || '').split('#')[0]; if (!src || src.startsWith('blob:')) return; fetch(src).then(r => r.blob()).then(b => { const tm = v.currentTime, wasPlaying = !v.paused; v.src = URL.createObjectURL(b); v.addEventListener('loadedmetadata', () => { try { v.currentTime = tm; } catch (e) {} if (wasPlaying) v.play().catch(() => {}); }, { once: true }); }).catch(() => {}); };
+    this.blobify = v => { if (v.__blob || window.__lowPower) return; v.__blob = 1; const src = (v.getAttribute('src') || '').split('#')[0]; if (!src || src.startsWith('blob:')) return; fetch(src).then(r => r.blob()).then(b => { const tm = v.currentTime, wasPlaying = !v.paused; v.src = URL.createObjectURL(b); v.addEventListener('loadedmetadata', () => { try { v.currentTime = tm; } catch (e) {} if (wasPlaying) v.play().catch(() => {}); }, { once: true }); }).catch(() => {}); };
     this.nearIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { this.nearIO.unobserve(en.target); this.blobify(en.target); } }), { rootMargin: '100% 0px 100% 0px', threshold: 0 });
     this.lateIO = new IntersectionObserver(es => es.forEach(en => { const v = en.target, id = v.dataset.vid, vh = window.innerHeight; const seen = en.isIntersecting && (en.intersectionRatio >= 0.6 || en.intersectionRect.height >= vh * 0.6); if (seen) { if (!(this.state.vPaused || {})[id] && !this.userPaused?.[id]) { if (!v.__started) { v.__started = 1; try { v.currentTime = 0; } catch (e) {} } v.play().catch(() => {}); } } else if (!v.paused) v.pause(); }), { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
     this.watchVids = () => document.querySelectorAll('video[data-vid]').forEach(v => { if (!v.__io) { v.__io = 1; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.preload = 'metadata'; if (!/#t=/.test(v.getAttribute('src') || '')) v.setAttribute('src', v.getAttribute('src') + '#t=0.001'); v.load(); (v.dataset.late === '1' ? this.lateIO : this.vidIO).observe(v); this.nearIO.observe(v); } });
