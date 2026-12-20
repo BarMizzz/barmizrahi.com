@@ -125,7 +125,7 @@ article:has([data-wt]:hover) [data-cover],article:has([data-cover]:hover) [data-
         <h2 id="about-h" style="order: {{ aboutHOrder }}; margin: 0; font-family: var(--font-head); font-weight: var(--fw-title); font-size: var(--fs-title-lg); line-height: 1.2; letter-spacing: -0.01em">Hi, I'm Bar</h2>
       </div>
       <div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start">
-        <p style="margin: 0; font-size: 20px; line-height: var(--lh-paragraph); color: var(--text-paragraph); max-width: 44ch; text-wrap: pretty">I’m a web and brand designer based in Tel Aviv. At Atera, I worked across web design, branding and film. I also designed Mishala, a Hebrew typeface available from Fontimonim. I collect CDs for their covers. The <em style="font-style: normal; font-weight: 500; color: var(--text-accent)">pink</em>? That tends to sneak into my work (;</p>
+        <p style="margin: 0; font-size: 20px; line-height: var(--lh-paragraph); color: var(--text-paragraph); max-width: 44ch; text-wrap: pretty">I’m a web and brand designer based in Tel Aviv. At Atera, I worked across web design, branding and film. I also designed Mishala, a Hebrew typeface available from Fontimonim. I collect CDs for their covers. The <em style="font-style: normal; font-weight: 500; color: var(--text-accent)">pink</em>? That tends to sneak into my work :)</p>
         <x-import component-from-global-scope="BarMizrahiDesignSystem_f8cba7.Button" href="/about" variant="outline" size="md" arrow="right" dc-props="{{ fadeBtnProps }}" hint-size="160px,44px">More about me</x-import>
       </div>
     </section>
@@ -148,8 +148,8 @@ article:has([data-wt]:hover) [data-cover],article:has([data-cover]:hover) [data-
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;resolutionBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
 const PROJECTS = [
-  { title: 'Atera homepage', headline: 'Rebuilding Atera’s homepage around Robin', year: '2026', disciplines: 'Web design, Design system, Art direction' },
-  { title: 'AI Hype vs. Real IT', headline: 'Showing what real autonomy looks like', year: '2026', disciplines: 'Visual language, UI design, Motion' },
+  { title: 'Atera homepage', headline: 'Rebuilding Atera’s homepage and design system around Robin', year: '2026', disciplines: 'Web design, Design system, Art direction' },
+  { title: 'Atera’s Autonomous IT Campaign', headline: 'Showing what real autonomous IT looks like', year: '2026', disciplines: 'Visual language, UI design, Motion' },
   { title: 'PeerUp and IMPACT', headline: 'Two ways to say thank you', year: '2026', disciplines: 'Brand identity, Print, Internal campaign' },
   { title: 'twig', headline: 'A play kit that sends kids outside', year: '2025', disciplines: 'Brand identity, Packaging, Illustration' },
   { title: 'Mishala font', headline: 'An expressive Hebrew display typeface, released by Fontimonim', year: '2026', disciplines: 'Type design' }
@@ -333,7 +333,7 @@ class Component extends DCLogic {
         ...p,
         num: String(i + 1).padStart(2, '0'),
         id: 'p' + (i + 1),
-        href: '/case-study?p=' + ['atera', 'fait', 'peerup', 'twig', 'mishala'][i],
+        href: '/case-study?p=' + ['atera', 'autonomous-it', 'peerup', 'twig', 'mishala'][i],
         ref: this.covers[i],
         imgCss: COVERS[i] ? "url('" + COVERS[i] + "')" : 'none',
         noImg: !COVERS[i],
