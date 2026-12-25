@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case Study, Bar Mizrahi</title>
 <meta name="description" content="Web &amp; brand designer. An AI-driven designer, crafting identities, websites and campaigns from first sketch to full system.">
-<link rel="canonical" href="https://barmizrahi.com/case-study">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bar Mizrahi">
 <meta property="og:title" content="Case Study, Bar Mizrahi">
@@ -445,6 +444,7 @@ class Component extends DCLogic {
     this.mountedAt = Date.now();
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     document.title = STUDIES[this.key()].title + ', Bar Mizrahi';
+    try { const c = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' })); c.href = 'https://barmizrahi.com/case-study?p=' + this.key(); } catch (e) {}
     if (!location.hash) { const html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); html.style.scrollBehavior = prev; }
     this.vidIO = new IntersectionObserver(es => es.forEach(en => { const v = en.target, id = v.dataset.vid; v.__vis = en.isIntersecting; if (en.isIntersecting) { if (!(this.state.vPaused || {})[id] && !this.userPaused?.[id]) { if (['autonomous-it', 'atera'].includes(this.key()) && v.paused && v.muted && !(v.duration > 60)) { try { v.currentTime = 0; } catch (e) {} } v.play().catch(() => {}); } } else if (!v.paused) v.pause(); }), { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
     this.blobify = v => { if (v.__blob || window.__lowPower) return; v.__blob = 1; const src = (v.getAttribute('src') || '').split('#')[0]; if (!src || src.startsWith('blob:')) return; fetch(src).then(r => r.blob()).then(b => { const tm = v.currentTime, wasPlaying = !v.paused; v.src = URL.createObjectURL(b); v.addEventListener('loadedmetadata', () => { try { v.currentTime = tm; } catch (e) {} if (wasPlaying) v.play().catch(() => {}); }, { once: true }); }).catch(() => {}); };
