@@ -26,14 +26,6 @@
 "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"/vendor/react-dom.production.min.js?v=35f4f974f4"
 };</script>
 <script src="/support.js?v=8fe7df7440"></script>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "zwoo49io7v");
-    </script>
 </head>
 <body>
 <x-dc>
@@ -124,12 +116,12 @@ article:has([data-wt]:hover) [data-cover],article:has([data-cover]:hover) [data-
 
     <section id="about" aria-labelledby="about-h" style="scroll-margin-top: calc(var(--header-h) + 20px); display: grid; grid-template-columns: repeat(var(--cols-2), minmax(0, 1fr)); gap: var(--space-4) var(--gutter); padding: var(--section-y) var(--pad-x) calc(var(--section-y) * 2)">
       <div style="display: flex; flex-direction: {{ aboutDir }}; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: var(--space-5)">
-        <div style="width: clamp(120px, 14vw, 200px); transform: rotate(-3deg); border-radius: var(--radius-sm); box-shadow: var(--shadow-rest); transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out)" style-hover="transform: rotate(0deg) scale(var(--hover-scale-tile)); box-shadow: var(--shadow-lift)">
+        <a href="/about" aria-label="About Bar" style="display: block; color: inherit; text-decoration: none; cursor: pointer; width: clamp(120px, 14vw, 200px); transform: rotate(-3deg); border-radius: var(--radius-sm); box-shadow: var(--shadow-rest); transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out)" style-hover="transform: rotate(0deg) scale(var(--hover-scale-tile)); box-shadow: var(--shadow-lift)">
           <div style="position: relative; overflow: hidden; border-radius: var(--radius-sm); aspect-ratio: 4 / 5; background: var(--paper-100)">
             <img src="assets/bar-portrait.png" alt="Portrait of Bar Mizrahi" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
             <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--paper-100); pointer-events: none"></div>
           </div>
-        </div>
+        </a>
         <h2 id="about-h" style="order: {{ aboutHOrder }}; margin: 0; font-family: var(--font-head); font-weight: var(--fw-title); font-size: var(--fs-title-lg); line-height: 1.2; letter-spacing: -0.01em">Hi, I'm Bar</h2>
       </div>
       <div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start">
